@@ -1,0 +1,222 @@
+{
+  "products": [
+    {
+      "id": "mnmb010",
+      "code": "MNMB010",
+      "name": "Architecture",
+      "category": "Handle",
+      "model": "models/MNMB010.glb.txt",
+      "rotateX": 90,
+      "dimensions": [
+        {
+          "label": "Length",
+          "value": 126,
+          "unit": "mm"
+        },
+        {
+          "label": "Width",
+          "value": 38,
+          "unit": "mm"
+        },
+        {
+          "label": "Projection",
+          "value": 43,
+          "unit": "mm"
+        }
+      ],
+      "camera": {
+        "elevation": 45,
+        "azimuth": 20,
+        "distance": 0.3,
+        "target": [
+          0,
+          0.012,
+          0
+        ],
+        "minDistance": 0.16,
+        "maxDistance": 0.6
+      },
+      "options": [
+        {
+          "id": "finish",
+          "label": "Finish",
+          "default": "aluminium",
+          "choices": [
+            {
+              "id": "aluminium",
+              "name": "Aluminium",
+              "color": "#d3d6d9",
+              "metalness": 1,
+              "roughness": 0.675,
+              "swatch": [
+                "#f3f4f5",
+                "#aeb2b6"
+              ]
+            },
+            {
+              "id": "stainless",
+              "name": "Stainless steel",
+              "color": "#b9bcc0",
+              "metalness": 1,
+              "roughness": 0.513,
+              "swatch": [
+                "#eceef0",
+                "#7d8187"
+              ]
+            },
+            {
+              "id": "titanium",
+              "name": "Titanium",
+              "color": "#8f8c88",
+              "metalness": 1,
+              "roughness": 0.621,
+              "swatch": [
+                "#b7b2ac",
+                "#5f5c58"
+              ]
+            }
+          ]
+        }
+      ],
+      "parts": [
+        "body"
+      ]
+    },
+    {
+      "id": "mnmb012",
+      "code": "MNMB012",
+      "name": "Diamond",
+      "category": "Handle",
+      "model": "models/MNMB012.glb.txt",
+      "rotateZ": 90,
+      "parts": [
+        "body",
+        "insert"
+      ],
+      "dimensions": [
+        {
+          "label": "Length",
+          "value": 121,
+          "unit": "mm"
+        },
+        {
+          "label": "Width",
+          "value": 20,
+          "unit": "mm"
+        },
+        {
+          "label": "Projection",
+          "value": 47,
+          "unit": "mm"
+        }
+      ],
+      "camera": {
+        "elevation": 45,
+        "azimuth": 20,
+        "distance": 0.32,
+        "target": [
+          0,
+          0.022,
+          0
+        ],
+        "minDistance": 0.16,
+        "maxDistance": 0.6
+      },
+      "options": [
+        {
+          "id": "finish",
+          "label": "Material",
+          "part": "body",
+          "default": "aluminium",
+          "choices": [
+            {
+              "id": "aluminium",
+              "name": "Aluminium",
+              "color": "#d3d6d9",
+              "metalness": 1,
+              "roughness": 0.675,
+              "swatch": [
+                "#f3f4f5",
+                "#aeb2b6"
+              ]
+            },
+            {
+              "id": "stainless",
+              "name": "Stainless steel",
+              "color": "#b9bcc0",
+              "metalness": 1,
+              "roughness": 0.513,
+              "swatch": [
+                "#eceef0",
+                "#7d8187"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "insert",
+          "label": "Titanium insert",
+          "part": "insert",
+          "default": "applegreen",
+          "choices": [
+            {
+              "id": "applegreen",
+              "name": "Apple green",
+              "color": "#8aa99a",
+              "metalness": 0.85,
+              "roughness": 0.3,
+              "swatch": [
+                "#c3e1d3",
+                "#5f7b6d"
+              ]
+            },
+            {
+              "id": "pink",
+              "name": "Pink",
+              "color": "#b47ea7",
+              "metalness": 0.85,
+              "roughness": 0.3,
+              "swatch": [
+                "#d9a4cc",
+                "#976089"
+              ]
+            },
+            {
+              "id": "bronze",
+              "name": "Bronze",
+              "color": "#836856",
+              "metalness": 0.85,
+              "roughness": 0.3,
+              "swatch": [
+                "#bba18e",
+                "#573b28"
+              ]
+            },
+            {
+              "id": "oceanblue",
+              "name": "Ocean blue",
+              "color": "#607890",
+              "metalness": 0.85,
+              "roughness": 0.3,
+              "swatch": [
+                "#98b1c8",
+                "#344b62"
+              ]
+            },
+            {
+              "id": "platinumblue",
+              "name": "Platinum blue",
+              "color": "#98a3ab",
+              "metalness": 0.85,
+              "roughness": 0.3,
+              "swatch": [
+                "#d1dbe3",
+                "#6c757e"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

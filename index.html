@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Handles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Cormorant+SC:wght@400;500;600&display=swap">
+<style>
+  /* Layout: configurator panel on the left, one full-height 3D stage on the right; stacked on phones.
+     Look: a white-cyc photo studio. Neutral greys only, ink for selection, one blue for keyboard focus. */
+  :root {
+    --paper: #f0f0ee;
+    --panel: #f6f6f4;
+    --ink: #141517;
+    --muted: #666a6e;
+    --line: #d5d6d5;
+    --stage-hi: #f3f3f1;
+    --stage-lo: #c9cbcd;
+    --focus: #2d5bff;
+    --font-display: "Cormorant Garamond", "Palatino Linotype", Palatino, "Book Antiqua", "URW Palladio L", P052, "Palatino LT STD", Georgia, serif;
+    --font-mono: "Cormorant Garamond", "Palatino Linotype", Palatino, "Book Antiqua", "URW Palladio L", P052, "Palatino LT STD", Georgia, serif;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-variant-numeric: lining-nums;
+    line-height: 1.45;
+    letter-spacing: .02em;
+    overflow: hidden;
+  }
+  .app { height: 100%; display: grid; grid-template-columns: 22rem minmax(0, 1fr); }
+
+  /* ---------- panel ---------- */
+  .panel {
+    min-width: 0;
+    background: var(--panel);
+    padding-block: 1.25rem;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: 1.5rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+  .eyebrow {
+    margin: 0 0 .6rem;
+    font-family: var(--font-mono);
+    font-size: .78rem;
+    font-weight: 500;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .models { display: flex; flex-direction: column; gap: .4rem; }
+  .model {
+    all: unset;
+    box-sizing: border-box;
+    display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+    padding: .7rem .85rem;
+    border: 1px solid var(--line);
+    background: #fff;
+    cursor: pointer;
+  }
+  .model:hover { border-color: var(--ink); }
+  .model[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+  .model:focus-visible, .choice input:focus-visible + .sw, .btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .model b { font-weight: 600; }
+  .model span { font-family: var(--font-mono); font-size: .85rem; color: var(--muted); }
+
+  .title { margin: 0; font-size: 2.8rem; line-height: 1; font-weight: 500; letter-spacing: .01em; text-wrap: balance; }
+  .code { margin: .5rem 0 0; font-family: var(--font-mono); font-size: .95rem; color: var(--muted); letter-spacing: .04em; }
+
+  .pointer { display: block; width: min(6.9rem, 40%); height: auto; margin-block: .5rem; align-self: center; }
+
+  .choices { display: flex; flex-direction: column; gap: .4rem; border: 0; padding: 0; margin: 0; min-width: 0; }
+  .choices legend { padding: 0; }
+  .choice { position: relative; display: block; cursor: pointer; }
+  .choice input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .sw {
+    display: flex; align-items: center; gap: .85rem;
+    padding: .6rem .85rem;
+    border: 1px solid var(--line);
+    border-radius: .75rem;   /* a quarter of the box height */
+    background: #fff;
+  }
+  .choice:hover .sw { border-color: var(--ink); }
+  .choice input:checked + .sw { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+  .dot {
+    flex: none; width: 1.75rem; height: 1.75rem; border-radius: 50%;
+    border: 1px solid rgba(0,0,0,.18);
+  }
+  .nm { font-weight: 500; }
+  .model b { font-weight: 600; }
+
+  .specs { margin: 0; display: grid; grid-template-columns: 1fr auto; gap: 0; }
+  .specs dt, .specs dd { margin: 0; padding: .5rem 0; border-top: 1px solid var(--line); }
+  .specs dt { color: var(--muted); }
+  .specs dd { font-family: var(--font-mono); text-align: right; font-variant-numeric: tabular-nums; }
+  .specs dt:last-of-type, .specs dd:last-of-type { border-bottom: 1px solid var(--line); }
+
+  .btn {
+    all: unset; box-sizing: border-box;
+    padding: .6rem .9rem; border: 1px solid var(--ink); cursor: pointer;
+    font-weight: 600; font-size: .95rem;
+    background: transparent; color: var(--ink);
+  }
+  .btn:hover { background: var(--ink); color: #fff; }
+  .btn:disabled { opacity: .35; cursor: default; background: transparent; color: var(--ink); }
+  .btn[aria-pressed="true"] { background: var(--ink); color: #fff; }
+
+  /* ---------- stage ---------- */
+  .stage-wrap {
+    position: relative; min-width: 0; min-height: 0;
+    background: var(--panel);
+  }
+  #stage { position: absolute; inset: 0; }
+  #stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+  .tag, .hint {
+    position: absolute; pointer-events: none;
+    font-family: var(--font-mono); font-size: .85rem; letter-spacing: .06em; color: var(--muted);
+  }
+  .tag { top: 1rem; right: max(16px, env(safe-area-inset-right, 0px)); text-align: right; text-transform: uppercase; white-space: pre-line; font-variant-numeric: tabular-nums; }
+  #stage:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+  .hint { left: 1rem; bottom: 1rem; }
+  .status {
+    position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: .75rem;
+    font-family: var(--font-mono); font-size: .9rem; color: var(--muted); text-align: center; padding: 1rem;
+  }
+  .bar { width: 10rem; height: 2px; background: var(--line); overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--ink); transition: width .15s; }
+
+  @media (max-width: 760px) {
+    .app { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
+    .stage-wrap { order: 1; min-height: 16rem; }
+    .panel {
+      order: 2; max-height: 48%;
+      border-right: 0; border-top: 1px solid var(--line);
+      padding-right: max(16px, env(safe-area-inset-right, 0px));
+      gap: 1.25rem;
+    }
+    .title { font-size: 2.1rem; }
+    .pointer { width: 3.9rem; margin-block: 0; }
+    .hint { display: none; }
+  }
+  /* ---------- model selection ---------- */
+  .back { display: inline-block; margin: 0 0 1rem; color: var(--muted); text-decoration: none; font-size: .95rem; letter-spacing: .06em; }
+  .back:hover { color: var(--ink); }
+  .back:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+  .models-view { height: 100%; overflow-y: auto; background: #fff; }
+  .models-inner {
+    max-width: 74rem; margin-inline: auto; padding-block: 2.75rem 3.5rem;
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .masthead { width: 100%; }
+  .band { display: grid; place-items: center; padding-inline: max(16px, env(safe-area-inset-left, 0px)); }
+  .band.marble {
+    min-height: 7.5rem;
+    background: #e2e3e6 url(marble.jpg) 50% 30% / cover no-repeat; background-blend-mode: multiply;
+  }
+  .mast-title {
+    margin: 0; display: flex; align-items: center; justify-content: center; gap: clamp(1.1rem, 4vw, 2.6rem);
+    font-size: clamp(1.15rem, 3.4vw, 1.7rem); font-weight: 500; text-transform: uppercase; letter-spacing: .5em; line-height: 1;
+  }
+  .mast-title span { margin-right: -.5em; }   /* the last letter's trailing space would push the title off centre */
+  .orn { flex: none; width: clamp(2.4rem, 10vw, 4.5rem); height: .6em; color: var(--ink); overflow: visible; }
+  .orn.r { transform: scaleX(-1); }
+  .band.paper {
+    padding-block: 1.75rem;
+    background-color: #f3f3f2; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .45 0 0 0 0 .45 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E");
+  }
+  .mast-art { display: block; height: clamp(3.5rem, 11vw, 5rem); width: auto; max-width: 100%; mix-blend-mode: multiply; }
+  .band.plain { background: #fff; padding-block: 2.5rem 1.75rem; }
+  .mast-greek {
+    margin: 0; font-family: "Palatino Linotype", Palatino, "Book Antiqua", "Times New Roman", serif;
+    font-size: clamp(1.8rem, 5vw, 2.5rem); color: #2f3133; letter-spacing: .02em; text-align: center;
+  }
+  .models-inner { padding-block-start: 4rem; }
+  .mnote { color: var(--muted); text-align: center; letter-spacing: .12em; text-transform: uppercase; font-size: .85rem; margin: 0 0 1.5rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr)); gap: 1.25rem; }
+  .card {
+    display: flex; flex-direction: column; min-width: 0; aspect-ratio: 3 / 4;
+    background: #f4f4f3 url(marble.jpg) 50% 50% / cover no-repeat;   /* one marble surface for the whole card */
+    border-radius: 1rem; overflow: hidden;
+    color: inherit; text-decoration: none;
+    box-shadow: 0 1px 2px rgba(20,21,23,.06), 0 10px 28px rgba(20,21,23,.06);
+    transition: transform .35s, box-shadow .35s;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 2px 4px rgba(20,21,23,.08), 0 16px 36px rgba(20,21,23,.1); }
+  .card:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+  .shot { position: relative; flex: none; aspect-ratio: 4 / 3; max-width: 100%; margin-top: 1.1rem; overflow: hidden; display: grid; place-items: center; color: var(--muted); font-size: .9rem; letter-spacing: .06em; }
+  .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .4s, transform .6s; }
+  .shot.ready img { opacity: 1; }
+  .shot.ready span { display: none; }
+  .card:hover .shot img { transform: scale(1.04); }
+  .cmeta { flex: 1; padding: .5rem 1.15rem 1.4rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .55rem; text-align: center; }
+  .cname {
+    margin: 0; font-family: "Cormorant SC", var(--font-display); font-variant-caps: small-caps;
+    font-size: 1.7rem; line-height: 1.05; font-weight: 500; letter-spacing: .16em; text-indent: .16em;
+  }
+  .ccode { margin: 0; color: #9a9da0; font-size: 1rem; letter-spacing: .14em; text-indent: .14em; }
+  .dots { display: flex; gap: .4rem; margin-top: .35rem; }
+  .dots i { display: block; width: .9rem; height: .9rem; border-radius: 50%; border: 1px solid rgba(0,0,0,.16); }
+  .card.ghost { border: 1px dashed var(--line); background: transparent; box-shadow: none; justify-content: center; align-items: center; color: var(--muted); letter-spacing: .06em; }
+  .card.ghost:hover { transform: none; box-shadow: none; }
+  @media (prefers-reduced-motion: reduce) { .bar i, .shot img, .card { transition: none; } .card:hover, .card:hover .shot img { transform: none; } }
+</style>
+<style>[hidden]{display:none!important}</style>
+</head>
+<body>
+
+
+<div class="models-view" id="viewModels" hidden>
+  <header class="masthead">
+    <div class="band marble">
+      <h1 class="mast-title">
+        <svg class="orn" viewBox="0 0 56 10" aria-hidden="true"><path d="M0 5H44" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M50 .5L55.500 5 50 9.500 44.500 5z" fill="currentColor"/></svg>
+        <span>Handles</span>
+        <svg class="orn r" viewBox="0 0 56 10" aria-hidden="true"><path d="M0 5H44" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M50 .5L55.500 5 50 9.500 44.500 5z" fill="currentColor"/></svg>
+      </h1>
+    </div>
+    <div class="band paper"><img class="mast-art" src="anatomy.png" width="366" height="560" alt="" decoding="async"></div>
+    <div class="band plain"><p class="mast-greek" lang="el">χειρίζεται</p></div>
+  </header>
+  <div class="models-inner">
+    <p class="mnote" id="mcount">Loading models</p>
+    <div class="grid" id="grid"></div>
+  </div>
+</div>
+
+<div class="app" id="viewConfig" hidden>
+  <aside class="panel" aria-label="Configurator">
+    <a class="back" href="#models">‹ All models</a>
+    <section>
+      <h1 class="title" id="pname"></h1>
+      <p class="code" id="pcode"></p>
+    </section>
+
+    <img class="pointer" src="hand.png" width="640" height="455" alt="" decoding="async">
+
+    <div id="options" style="display:flex;flex-direction:column;gap:1.75rem"></div>
+
+    <section>
+      <p class="eyebrow">Size</p>
+      <dl class="specs" id="specs"></dl>
+    </section>
+
+  </aside>
+
+  <main class="stage-wrap">
+    <div id="stage"></div>
+    <div class="tag" id="tag"></div>
+    <div class="hint">Drag to turn and tilt · scroll to zoom</div>
+    <div class="status" id="status" role="status"><span id="statusText">Loading</span><div class="bar"><i id="barFill"></i></div></div>
+  </main>
+</div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const $ = (id) => document.getElementById(id);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* The turntable turns freely through 360°. The tilt (camera elevation) runs from the side view (0°) up to the top view (90°) and stops at both. */
+const ELEV_MIN = 0, ELEV_MAX = 90;
+let elevDeg = 45;         // current camera elevation in degrees
+let rotDeg = 0;           // current turntable angle in degrees
+let rotTarget = 0, elevTarget = 45, rotVel = 0;   // where the motion is heading; the view eases toward it
+let view = 'models';      // which page is showing: 'models' (selection) or 'config' (configurator)
+
+const stageEl = $('stage'), statusEl = $('status'), statusText = $('statusText'), barFill = $('barFill');
+function setStatus(text, pct) {
+  statusEl.hidden = !text;
+  statusText.textContent = text || '';
+  barFill.parentElement.hidden = pct == null;
+  if (pct != null) barFill.style.width = Math.round(pct * 100) + '%';
+}
+
+/* ---------- renderer & scene ---------- */
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+} catch (e) {
+  setStatus('This browser could not start 3D graphics.');
+  throw e;
+}
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.3;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+stageEl.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+const camera = new THREE.PerspectiveCamera(28, 1, 0.01, 10);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.enablePan = false;
+controls.enableRotate = false;   // the camera stays at a fixed angle; dragging turns the product in steps instead
+
+/* studio lights: key with soft shadow, cool rim from behind */
+const key = new THREE.DirectionalLight(0xffffff, 2.4);
+key.position.set(0.3, 0.55, 0.35);
+key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+Object.assign(key.shadow.camera, { left: -0.2, right: 0.2, top: 0.2, bottom: -0.2, near: 0.1, far: 1.5 });
+key.shadow.bias = -0.0003;
+key.shadow.normalBias = 0.0015;
+key.shadow.radius = 5;
+scene.add(key);
+const rim = new THREE.DirectionalLight(0xdfe8ff, 1.1);
+rim.position.set(-0.4, 0.25, -0.45);
+scene.add(rim);
+
+/* turntable: invisible, it only turns the product; the floor shows nothing but a soft shadow */
+const turntable = new THREE.Group();
+scene.add(turntable);
+const pivot = new THREE.Group();
+turntable.add(pivot);
+
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(4, 4), new THREE.ShadowMaterial({ opacity: 0.2 }));
+floor.rotation.x = -Math.PI / 2;
+floor.position.y = -0.0002;
+floor.receiveShadow = true;
+scene.add(floor);
+
+/* cast-metal surface: fine grain plus soft unevenness, used as bump and roughness variation */
+function makeCastTexture() {
+  const size = 256, cv = document.createElement('canvas');
+  cv.width = cv.height = size;
+  const ctx = cv.getContext('2d');
+  const layer = (n, alpha) => {
+    const t = document.createElement('canvas'); t.width = t.height = n;
+    const tc = t.getContext('2d'), img = tc.createImageData(n, n);
+    for (let i = 0; i < n * n; i++) {
+      const v = 128 + (Math.random() - 0.5) * 255;
+      img.data[i * 4] = img.data[i * 4 + 1] = img.data[i * 4 + 2] = v; img.data[i * 4 + 3] = 255;
+    }
+    tc.putImageData(img, 0, 0);
+    ctx.globalAlpha = alpha; ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(t, 0, 0, size, size);
+  };
+  ctx.fillStyle = '#c8c8c8'; ctx.fillRect(0, 0, size, size);
+  layer(32, 0.5);   // soft blotches
+  layer(128, 0.5);  // grain
+  const tex = new THREE.CanvasTexture(cv);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.anisotropy = 4;
+  return tex;
+}
+const castTexture = makeCastTexture();
+
+/* the model has no UVs: project the texture from whichever axis each surface faces most */
+function addBoxUV(geo, tile) {
+  const p = geo.attributes.position, n = geo.attributes.normal, uv = new Float32Array(p.count * 2);
+  for (let i = 0; i < p.count; i++) {
+    const ax = Math.abs(n.getX(i)), ay = Math.abs(n.getY(i)), az = Math.abs(n.getZ(i));
+    let u, v;
+    if (ax >= ay && ax >= az) { u = p.getY(i); v = p.getZ(i); }
+    else if (ay >= az) { u = p.getX(i); v = p.getZ(i); }
+    else { u = p.getX(i); v = p.getY(i); }
+    uv[i * 2] = u / tile; uv[i * 2 + 1] = v / tile;
+  }
+  geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+}
+
+/* ---------- tiny tween helper ---------- */
+const tweens = [];
+const ease = (k) => 1 - Math.pow(1 - k, 3);
+function tween(key, ms, fn) {
+  for (let i = tweens.length - 1; i >= 0; i--) if (tweens[i].key === key) tweens.splice(i, 1);
+  if (reduce || ms <= 0) { fn(1); return; }
+  tweens.push({ key, ms, fn, t0: performance.now() });
+}
+function stepTweens(now) {
+  for (let i = tweens.length - 1; i >= 0; i--) {
+    const t = tweens[i];
+    const k = Math.min(1, (now - t.t0) / t.ms);
+    t.fn(ease(k));
+    if (k >= 1) tweens.splice(i, 1);
+  }
+}
+
+/* ---------- configurator engine ---------- */
+const loader = new GLTFLoader();
+const cache = new Map();            // product id -> { root, material }
+let products = [];
+let current = null;                 // { product, entry }
+const chosen = {};                  // option id -> choice id, for the current product
+
+async function loadModel(product) {
+  if (cache.has(product.id)) return cache.get(product.id);
+  // Models are stored as base64 text (.glb.txt) because the host does not serve .glb files.
+  const res = await fetch(product.model);
+  if (!res.ok) throw new Error('Model request failed: ' + res.status);
+  const bin = atob((await res.text()).trim());
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  const gltf = await loader.parseAsync(bytes.buffer, '');
+  /* One material per part. A part is a named object in the model file ("body", "insert", ...);
+     anything not named in product.parts uses the body material. */
+  const materials = {};
+  (product.parts || ['body']).forEach((part) => {
+    materials[part] = new THREE.MeshStandardMaterial({
+      metalness: part === 'body' ? 1 : 0.9, roughness: part === 'body' ? 0.5 : 0.3, envMapIntensity: 1.1, side: THREE.DoubleSide,
+      bumpMap: castTexture, bumpScale: 0.25, roughnessMap: castTexture   // the same fine cast grain on every part
+    });
+  });
+  gltf.scene.traverse((o) => {
+    if (o.isMesh) {
+      const part = materials[o.name] ? o.name : 'body';
+      o.userData.part = part;
+      addBoxUV(o.geometry, 0.005);   // texture repeats every 5 mm, so the grain is very fine
+      o.material = materials[part]; o.castShadow = true; o.receiveShadow = true;
+    }
+  });
+  gltf.scene.rotation.x = THREE.MathUtils.degToRad(product.rotateX || 0);
+  gltf.scene.rotation.z = THREE.MathUtils.degToRad(product.rotateZ || 0);
+  const root = new THREE.Group();
+  root.add(gltf.scene);
+  root.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(root);
+  const c = box.getCenter(new THREE.Vector3());
+  gltf.scene.position.set(-c.x, -box.min.y, -c.z);   // centred on the turntable, resting on its top face
+  const entry = { root, materials };
+  cache.set(product.id, entry);
+  return entry;
+}
+
+function applyChoice(option, choice, instant) {
+  if (!current) return;
+  const m = current.entry.materials[option.part || 'body'];
+  const c0 = m.color.clone(), r0 = m.roughness, m0 = m.metalness;
+  const c1 = new THREE.Color(choice.color);
+  tween('choice-' + option.id, instant ? 0 : 380, (k) => {
+    m.color.copy(c0).lerp(c1, k);
+    m.roughness = r0 + (choice.roughness - r0) * k;
+    m.metalness = m0 + (choice.metalness - m0) * k;
+  });
+}
+
+/* camera position from elevation above the floor (degrees), azimuth (degrees) and distance (metres) */
+function camPos(cam) {
+  const el = THREE.MathUtils.degToRad(cam.elevation), az = THREE.MathUtils.degToRad(cam.azimuth);
+  return new THREE.Vector3(
+    cam.target[0] + cam.distance * Math.cos(el) * Math.sin(az),
+    cam.target[1] + cam.distance * Math.sin(el),
+    cam.target[2] + cam.distance * Math.cos(el) * Math.cos(az)
+  );
+}
+
+function frame(product, animate) {
+  const cam = product.camera;
+  const p1 = camPos(cam), t1 = new THREE.Vector3(...cam.target);
+  controls.minDistance = cam.minDistance; controls.maxDistance = cam.maxDistance;
+  const p0 = camera.position.clone(), t0 = controls.target.clone();
+  elevDeg = elevTarget = cam.elevation;
+  tween('cam', animate ? 700 : 0, (k) => {
+    camera.position.copy(p0).lerp(p1, k);
+    controls.target.copy(t0).lerp(t1, k);
+  });
+}
+
+const modelsEl = $('models'), optionsEl = $('options'), specsEl = $('specs');
+
+function renderModels() {
+  if (!modelsEl) return;   // the model list is not shown while there is a single product
+  modelsEl.replaceChildren(...products.map((p) => {
+    const b = document.createElement('button');
+    b.className = 'model'; b.type = 'button';
+    b.setAttribute('aria-pressed', String(current?.product.id === p.id));
+    b.innerHTML = '<b></b><span></span>';
+    b.firstChild.textContent = p.name;
+    b.lastChild.textContent = p.code + ' · ' + p.category;
+    b.addEventListener('click', () => selectProduct(p.id));
+    return b;
+  }));
+}
+
+function renderOptions(product) {
+  optionsEl.replaceChildren(...product.options.map((opt) => {
+    const fs = document.createElement('fieldset');
+    fs.className = 'choices';
+    const lg = document.createElement('legend');
+    lg.className = 'eyebrow'; lg.textContent = opt.label;
+    fs.append(lg);
+    opt.choices.forEach((ch) => {
+      const label = document.createElement('label');
+      label.className = 'choice';
+      const input = document.createElement('input');
+      input.type = 'radio'; input.name = opt.id; input.value = ch.id;
+      input.checked = chosen[opt.id] === ch.id;
+      input.addEventListener('change', () => {
+        chosen[opt.id] = ch.id;
+        applyChoice(opt, ch, false);
+        updateTag(); setHash();
+      });
+      const sw = document.createElement('span'); sw.className = 'sw';
+      const dot = document.createElement('span'); dot.className = 'dot';
+      dot.style.background = `linear-gradient(135deg, ${ch.swatch[0]} 0%, ${ch.swatch[1]} 100%)`;
+      const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = ch.name;
+      sw.append(dot, nm);
+      label.append(input, sw);
+      fs.append(label);
+    });
+    return fs;
+  }));
+  specsEl.replaceChildren(...product.dimensions.flatMap((d) => {
+    const dt = document.createElement('dt'); dt.textContent = d.label;
+    const dd = document.createElement('dd'); dd.textContent = d.value + ' ' + d.unit;
+    return [dt, dd];
+  }));
+}
+
+function updateTag() {
+  if (!current) return;
+  const names = current.product.options.map((o) => o.choices.find((c) => c.id === chosen[o.id])?.name).filter(Boolean);
+  const deg = Math.round(((rotDeg % 360) + 360) % 360);
+  $('tag').textContent = current.product.code + (names.length ? ' · ' + names.join(' · ') : '') + '\nAngle ' + deg + '° · Tilt ' + Math.round(elevDeg) + '°';
+}
+
+function setHash() {
+  if (!current || view !== 'config') return;
+  const h = [current.product.id, ...current.product.options.map((o) => chosen[o.id])].join('-');
+  if (location.hash.slice(1) !== h) location.hash = h;
+}
+
+async function selectProduct(id, wantedChoices = {}) {
+  const product = products.find((p) => p.id === id) || products[0];
+  if (current && current.product.id === product.id) return;
+  setStatus('Loading model', 0);
+  let entry;
+  try {
+    entry = await loadModel(product);
+  } catch (err) {
+    console.error(err);
+    setStatus('The model could not be loaded. Reload the page to try again.');
+    return;
+  }
+  setStatus('');
+  if (current) pivot.remove(current.entry.root);
+  current = { product, entry };
+  Object.keys(chosen).forEach((k) => delete chosen[k]);
+  product.options.forEach((o) => {
+    const wanted = wantedChoices[o.id];
+    chosen[o.id] = o.choices.some((c) => c.id === wanted) ? wanted : o.default;
+  });
+  pivot.add(entry.root);
+  rotDeg = rotTarget = rotVel = 0;
+  turntable.rotation.y = 0;
+  product.options.forEach((o) => applyChoice(o, o.choices.find((c) => c.id === chosen[o.id]), true));
+  $('pname').textContent = product.name;
+  $('pcode').textContent = product.code;
+  renderModels(); renderOptions(product); updateTag(); setHash();
+  frame(product, camera.position.lengthSq() > 0.0001 && cache.size > 1);
+  const s = entry.root.scale;
+  s.setScalar(0.92);
+  tween('enter', 450, (k) => s.setScalar(0.92 + 0.08 * k));
+}
+
+/* ---------- turning and tilting: free, by drag ---------- */
+let dragging = false;
+
+function setRotation(deg) {
+  rotDeg = deg;
+  turntable.rotation.y = THREE.MathUtils.degToRad(deg);
+  updateTag();
+}
+
+/* tilt: the camera moves between the side view (0°) and the top view (90°) and stops at both */
+function setElevation(deg) {
+  deg = Math.max(ELEV_MIN, Math.min(ELEV_MAX, deg));
+  if (deg === elevDeg || !current) return;
+  elevDeg = deg;
+  const e = THREE.MathUtils.degToRad(deg), az = THREE.MathUtils.degToRad(current.product.camera.azimuth), t = controls.target;
+  const d = Math.max(camera.position.distanceTo(t), 0.01);
+  camera.position.set(t.x + d * Math.cos(e) * Math.sin(az), t.y + d * Math.sin(e), t.z + d * Math.cos(e) * Math.cos(az));
+  updateTag();
+}
+
+/* drag on the stage: sideways turns the product (a full turn takes about 1000 px), up or down tilts the view.
+   The drag sets a target; the view eases toward it and keeps gliding briefly after release. */
+const el = renderer.domElement, pointers = new Set();
+const TURN_PER_PX = 0.35, TILT_PER_PX = 0.18;
+let dragX = 0, dragY = 0, dragRot = 0, dragElev = 0, lastMoveT = 0;
+el.addEventListener('pointerdown', (e) => {
+  pointers.add(e.pointerId);
+  dragging = pointers.size === 1;
+  dragX = e.clientX; dragY = e.clientY; dragRot = rotTarget; dragElev = elevTarget; rotVel = 0; lastMoveT = performance.now();
+});
+el.addEventListener('pointermove', (e) => {
+  if (!dragging || !pointers.has(e.pointerId)) return;
+  const now = performance.now(), prev = rotTarget;
+  rotTarget = dragRot + (e.clientX - dragX) * TURN_PER_PX;
+  elevTarget = Math.max(ELEV_MIN, Math.min(ELEV_MAX, dragElev + (e.clientY - dragY) * TILT_PER_PX));
+  const dtm = Math.max(1, now - lastMoveT) / 1000;
+  rotVel = rotVel * 0.6 + ((rotTarget - prev) / dtm) * 0.4;   // turning speed, for the glide after release
+  lastMoveT = now;
+});
+const endDrag = (e) => {
+  pointers.delete(e.pointerId);
+  if (pointers.size === 0) {
+    dragging = false;
+    if (performance.now() - lastMoveT > 90) rotVel = 0;   // the finger had stopped: no glide
+    rotVel = Math.max(-300, Math.min(300, rotVel));
+  }
+};
+el.addEventListener('pointerup', endDrag);
+el.addEventListener('pointercancel', endDrag);
+stageEl.tabIndex = 0;
+stageEl.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowLeft') { rotTarget -= 5; e.preventDefault(); }
+  if (e.key === 'ArrowRight') { rotTarget += 5; e.preventDefault(); }
+  if (e.key === 'ArrowUp') { elevTarget = Math.min(ELEV_MAX, elevTarget + 5); e.preventDefault(); }
+  if (e.key === 'ArrowDown') { elevTarget = Math.max(ELEV_MIN, elevTarget - 5); e.preventDefault(); }
+});
+
+/* ---------- sizing & loop ---------- */
+function resize() {
+  const w = stageEl.clientWidth, h = stageEl.clientHeight;
+  if (!w || !h) return;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.fov = camera.aspect < 0.85 ? 42 : 28;
+  camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(stageEl);
+resize();
+
+let last = performance.now();
+renderer.setAnimationLoop((now) => {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  stepTweens(now);
+  if (view !== 'config') return;
+  if (!dragging) {                                    // glide on after release, slowing down smoothly
+    if (Math.abs(rotVel) > 1) { rotTarget += rotVel * dt; rotVel *= Math.exp(-dt * 2.2); } else rotVel = 0;
+  }
+  const ease = reduce ? 1 : 1 - Math.exp(-dt * 6);    // how quickly the view catches up with its target
+  if (Math.abs(rotTarget - rotDeg) > 0.005) setRotation(rotDeg + (rotTarget - rotDeg) * ease);
+  if (Math.abs(elevTarget - elevDeg) > 0.005) setElevation(elevDeg + (elevTarget - elevDeg) * ease);
+  controls.update();
+  renderer.render(scene, camera);
+});
+
+/* ---------- start ---------- */
+function parseHash() {
+  const [id, ...rest] = location.hash.slice(1).toLowerCase().split('-');
+  const p = products.find((x) => x.id === id);
+  if (!p) return null;
+  const wanted = {};
+  p.options.forEach((o, i) => { wanted[o.id] = rest[i]; });
+  return { id: p.id, wanted };
+}
+
+try {
+  const res = await fetch('products.json');
+  products = (await res.json()).products;
+} catch (err) {
+  console.error(err);
+  $('mcount').textContent = 'The product list could not be loaded. Reload the page to try again.';
+  $('viewModels').hidden = false;
+  throw err;
+}
+camera.position.copy(camPos(products[0].camera));
+controls.target.set(...products[0].camera.target);
+
+/* ---------- model selection page ---------- */
+/* One still picture per model, drawn once with the same studio lighting as the configurator. */
+function renderPreview(product, entry) {
+  const W = 800, H = 600;
+  const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+  r.setPixelRatio(1);
+  r.setSize(W, H, false);
+  r.outputColorSpace = THREE.SRGBColorSpace;
+  r.toneMapping = THREE.ACESFilmicToneMapping;
+  r.toneMappingExposure = 1.3;
+  r.shadowMap.enabled = true;
+  r.shadowMap.type = THREE.PCFSoftShadowMap;
+  const sc = new THREE.Scene();
+  const pm = new THREE.PMREMGenerator(r);
+  sc.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+  const k = new THREE.DirectionalLight(0xffffff, 2.4);
+  k.position.set(0.3, 0.55, 0.35);
+  k.castShadow = true;
+  k.shadow.mapSize.set(2048, 2048);
+  Object.assign(k.shadow.camera, { left: -0.2, right: 0.2, top: 0.2, bottom: -0.2, near: 0.1, far: 1.5 });
+  k.shadow.bias = -0.0003; k.shadow.normalBias = 0.0015; k.shadow.radius = 5;
+  sc.add(k);
+  const rm = new THREE.DirectionalLight(0xdfe8ff, 1.1);
+  rm.position.set(-0.4, 0.25, -0.45);
+  sc.add(rm);
+  const fl = new THREE.Mesh(new THREE.PlaneGeometry(4, 4), new THREE.ShadowMaterial({ opacity: 0.2 }));
+  fl.rotation.x = -Math.PI / 2; fl.position.y = -0.0002; fl.receiveShadow = true;
+  sc.add(fl);
+
+  const mats = {};
+  Object.entries(entry.materials).forEach(([part, m]) => { mats[part] = m.clone(); });
+  product.options.forEach((o) => {
+    const c = o.choices.find((x) => x.id === o.default), mat = mats[o.part || 'body'];
+    if (c && mat) { mat.color.set(c.color); mat.roughness = c.roughness; mat.metalness = c.metalness; }
+  });
+  const obj = entry.root.clone(true);
+  obj.scale.setScalar(1);
+  obj.traverse((m) => { if (m.isMesh) { m.material = mats[m.userData.part] || mats.body; m.castShadow = true; m.receiveShadow = true; } });
+  const holder = new THREE.Group();
+  holder.rotation.y = THREE.MathUtils.degToRad(35);
+  holder.add(obj);
+  sc.add(holder);
+
+  const cam = new THREE.PerspectiveCamera(28, W / H, 0.01, 10);
+  const view3 = { ...product.camera, elevation: 30, azimuth: 20 };
+  cam.position.copy(camPos(view3));
+  cam.lookAt(...product.camera.target);
+  r.render(sc, cam);
+  const url = r.domElement.toDataURL('image/png');
+  Object.values(mats).forEach((m) => m.dispose()); pm.dispose(); r.dispose(); r.forceContextLoss();
+  return url;
+}
+
+const shots = new Map();   // product id -> .shot element
+let cardsBuilt = false;
+function buildCards() {
+  cardsBuilt = true;
+  $('mcount').textContent = products.length + (products.length === 1 ? ' model' : ' models');
+  const cards = products.map((p) => {
+    const a = document.createElement('a');
+    a.className = 'card';
+    a.href = '#' + p.id;
+    a.setAttribute('aria-label', p.name + ' ' + p.code + ', open configurator');
+    a.style.backgroundPosition = ((products.indexOf(p) * 37 + 20) % 100) + '% 50%';   // each card shows a different part of the marble
+    const shot = document.createElement('div');
+    shot.className = 'shot';
+    shot.innerHTML = '<span>Preparing preview</span><img alt="">';
+    shot.lastChild.alt = p.name + ' preview';
+    const meta = document.createElement('div');
+    meta.className = 'cmeta';
+    const h = document.createElement('h2'); h.className = 'cname'; h.textContent = p.name;
+    const c = document.createElement('p'); c.className = 'ccode'; c.textContent = p.code + ' · ' + p.category;
+    meta.append(h, c);
+    const finish = p.options.find((o) => o.id === 'finish');
+    if (finish) {
+      const dots = document.createElement('div');
+      dots.className = 'dots'; dots.setAttribute('aria-hidden', 'true');
+      finish.choices.forEach((ch) => {
+        const d = document.createElement('i');
+        d.style.background = `linear-gradient(135deg, ${ch.swatch[0]} 0%, ${ch.swatch[1]} 100%)`;
+        d.title = ch.name;
+        dots.append(d);
+      });
+      meta.append(dots);
+    }
+    a.append(shot, meta);
+    shots.set(p.id, shot);
+    return a;
+  });
+  const ghost = document.createElement('div');
+  ghost.className = 'card ghost';
+  ghost.textContent = 'More models coming';
+  $('grid').replaceChildren(...cards, ghost);
+  makePreviews();
+}
+
+async function makePreviews() {
+  for (const p of products) {
+    const shot = shots.get(p.id);
+    try {
+      const entry = await loadModel(p);
+      shot.lastChild.src = renderPreview(p, entry);
+      shot.classList.add('ready');
+    } catch (err) {
+      console.error(err);
+      shot.firstChild.textContent = p.name;
+    }
+  }
+}
+
+/* ---------- routing: #models is the selection page, #mnmb010 or #mnmb010-titanium opens a configurator ---------- */
+function showView(v) {
+  view = v;
+  $('viewConfig').hidden = v !== 'config';
+  $('viewModels').hidden = v !== 'models';
+}
+
+async function route() {
+  const name = location.hash.slice(1).toLowerCase();
+  const target = name && name !== 'models' ? parseHash() : null;
+  if (!target) {
+    showView('models');
+    if (!cardsBuilt) buildCards();
+    $('viewModels').scrollTop = 0;
+    return;
+  }
+  showView('config');
+  if (current && target.id === current.product.id) {
+    current.product.options.forEach((o) => {
+      const ch = o.choices.find((c) => c.id === target.wanted[o.id]);
+      if (ch && chosen[o.id] !== ch.id) { chosen[o.id] = ch.id; applyChoice(o, ch, false); renderOptions(current.product); updateTag(); }
+    });
+  } else {
+    await selectProduct(target.id, target.wanted);
+  }
+}
+
+addEventListener('hashchange', route);
+await route();
+</script>
+
+</body>
+</html>
