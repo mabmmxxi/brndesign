@@ -1,9 +1,12 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Architecture MNMB010</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Handles</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Cormorant+SC:wght@400;500;600&family=Josefin+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Cormorant+SC:wght@400;500;600&display=swap">
 <style>
   /* Layout: configurator panel on the left, one full-height 3D stage on the right; stacked on phones.
      Look: a white-cyc photo studio. Neutral greys only, ink for selection, one blue for keyboard focus. */
@@ -131,9 +134,6 @@
     position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: .75rem;
     font-family: var(--font-mono); font-size: .9rem; color: var(--muted); text-align: center; padding: 1rem;
   }
-  .panel { scrollbar-width: none; -ms-overflow-style: none; }
-  .panel::-webkit-scrollbar { display: none; width: 0; height: 0; }
-  .tag, .hint, .bar { display: none !important; }   /* the 3D view stays clean: no info labels, no grey loading bar */
   .bar { width: 10rem; height: 2px; background: var(--line); overflow: hidden; }
   .bar i { display: block; height: 100%; width: 0; background: var(--ink); transition: width .15s; }
 
@@ -154,7 +154,7 @@
   .back { display: inline-block; margin: 0 0 1rem; color: var(--muted); text-decoration: none; font-size: .95rem; letter-spacing: .06em; }
   .back:hover { color: var(--ink); }
   .back:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
-  .models-view { height: 100%; overflow-y: auto; background: #f4f0e9; }
+  .models-view { height: 100%; overflow-y: auto; background: #fff; }
   .models-inner {
     max-width: 74rem; margin-inline: auto; padding-block: 2.75rem 3.5rem;
     padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
@@ -163,7 +163,7 @@
   .band { display: grid; place-items: center; padding-inline: max(16px, env(safe-area-inset-left, 0px)); }
   .band.marble {
     min-height: 7.5rem;
-    background: #f4f0e9;   /* the same cream as the page around it */
+    background: #e2e3e6 url(marble.jpg) 50% 30% / cover no-repeat; background-blend-mode: multiply;
   }
   .mast-title {
     margin: 0; display: flex; align-items: center; justify-content: center; gap: clamp(1.1rem, 4vw, 2.6rem);
@@ -172,9 +172,12 @@
   .mast-title span { margin-right: -.5em; }   /* the last letter's trailing space would push the title off centre */
   .orn { flex: none; width: clamp(2.4rem, 10vw, 4.5rem); height: .6em; color: var(--ink); overflow: visible; }
   .orn.r { transform: scaleX(-1); }
-  .band.paper { padding-block: 1.75rem; background: #fff; }   /* plain white around the head */
-  .mast-art { display: block; height: clamp(3.5rem, 11vw, 5rem); width: auto; max-width: 100%; }
-  .band.plain { background: #f4f0e9; padding-block: 2.5rem 1.75rem; }
+  .band.paper {
+    padding-block: 1.75rem;
+    background-color: #f3f3f2; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .45 0 0 0 0 .45 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E");
+  }
+  .mast-art { display: block; height: clamp(3.5rem, 11vw, 5rem); width: auto; max-width: 100%; mix-blend-mode: multiply; }
+  .band.plain { background: #fff; padding-block: 2.5rem 1.75rem; }
   .mast-greek {
     margin: 0; font-family: "Palatino Linotype", Palatino, "Book Antiqua", "Times New Roman", serif;
     font-size: clamp(1.8rem, 5vw, 2.5rem); color: #2f3133; letter-spacing: .02em; text-align: center;
@@ -184,12 +187,13 @@
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr)); gap: 1.25rem; }
   .card {
     display: flex; flex-direction: column; min-width: 0; aspect-ratio: 3 / 4;
-    background: #fff; border: 2px solid #000; border-radius: 3px; padding: clamp(.8rem, 3vw, 1.3rem);   /* a white frame with a thin black outline */
+    background: #f4f4f3 url(marble.jpg) 50% 50% / cover no-repeat;   /* one marble surface for the whole card */
+    border-radius: 1rem; overflow: hidden;
     color: inherit; text-decoration: none;
+    box-shadow: 0 1px 2px rgba(20,21,23,.06), 0 10px 28px rgba(20,21,23,.06);
     transition: transform .35s, box-shadow .35s;
   }
-  .cpanel { flex: 1; min-height: 0; display: flex; flex-direction: column; background: #a6b190; }   /* the green panel inside the frame */
-  .card:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(20,21,23,.12); }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 2px 4px rgba(20,21,23,.08), 0 16px 36px rgba(20,21,23,.1); }
   .card:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
   .shot { position: relative; flex: none; aspect-ratio: 4 / 3; max-width: 100%; margin-top: 1.1rem; overflow: hidden; display: grid; place-items: center; color: var(--muted); font-size: .9rem; letter-spacing: .06em; }
   .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .4s, transform .6s; }
@@ -198,216 +202,42 @@
   .card:hover .shot img { transform: scale(1.04); }
   .cmeta { flex: 1; padding: .5rem 1.15rem 1.4rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .55rem; text-align: center; }
   .cname {
-    margin: 0; color: #2b3223; font-family: "Cormorant SC", var(--font-display); font-variant-caps: small-caps;
+    margin: 0; font-family: "Cormorant SC", var(--font-display); font-variant-caps: small-caps;
     font-size: 1.7rem; line-height: 1.05; font-weight: 500; letter-spacing: .16em; text-indent: .16em;
   }
-  .ccode { margin: 0; color: #3f4834; font-size: 1rem; letter-spacing: .14em; text-indent: .14em; }
+  .ccode { margin: 0; color: #9a9da0; font-size: 1rem; letter-spacing: .14em; text-indent: .14em; }
   .dots { display: flex; gap: .4rem; margin-top: .35rem; }
   .dots i { display: block; width: .9rem; height: .9rem; border-radius: 50%; border: 1px solid rgba(0,0,0,.16); }
   .card.ghost { border: 1px dashed var(--line); background: transparent; box-shadow: none; justify-content: center; align-items: center; color: var(--muted); letter-spacing: .06em; }
   .card.ghost:hover { transform: none; box-shadow: none; }
   @media (prefers-reduced-motion: reduce) { .bar i, .shot img, .card { transition: none; } .card:hover, .card:hover .shot img { transform: none; } }
-
-  /* ---------- homepage ---------- */
-  .home-view { height: 100%; overflow-y: auto; overflow-x: hidden; background: #fff; }   /* full-width white page, no grey sides */
-  .topnav { position: sticky; top: 0; z-index: 5; background: #fff; box-shadow: 0 1px 14px rgba(0,0,0,.09); }
-  .topnav-in {
-    display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
-    padding-block: .85rem; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
-  }
-  .navleft { display: flex; align-items: center; flex-wrap: wrap; column-gap: clamp(1rem, 3.5vw, 2.2rem); row-gap: .3rem; }
-  .navlink, .navmark { color: var(--ink); text-decoration: none; }
-  .navlink { font-family: "Josefin Sans", "Century Gothic", Arial, sans-serif; font-weight: 600; font-size: .66rem; letter-spacing: .5em; text-transform: uppercase; padding-block: .2rem; border-bottom: 1px solid transparent; }
-  .navlink:hover, .navlink[aria-current="page"] { border-bottom-color: var(--ink); }
-  .navmark { font-size: .8rem; line-height: 1; }
-  .navlink:focus-visible, .navmark:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
-  .sheet {
-    max-width: 54rem; margin: 0 auto 3.5rem; background: none; text-align: center;
-    padding: 3.25rem clamp(1.1rem, 6vw, 3.5rem) 3.75rem;
-  }
-  .flourish { display: block; width: 9.5rem; height: auto; margin: 0 auto 1.6rem; color: #000; }
-  .hero-title { margin: 0; font-size: clamp(1.7rem, 4.6vw, 2.3rem); font-weight: 400; letter-spacing: .3em; text-indent: .3em; color: #35373a; line-height: 1.2; text-wrap: balance; }
-  .hero-copy { margin: 2.4rem auto 0; max-width: 40rem; font-size: 1.2rem; line-height: 2.05; color: #2a2c2f; }
-  .palm { display: block; width: 4.9rem; height: auto; margin: 2.6rem auto 3.2rem; mix-blend-mode: multiply; }
-  .quote { margin: 0; font-style: italic; font-size: 1.4rem; line-height: 1.5; color: #a9acaf; text-wrap: balance; }
-  .rule { display: block; width: 5.8rem; height: 1px; background: #8e9094; margin: 1.1rem auto 0; }
-  /* the showpiece: a tall track with a sticky stage; the scroll position inside the track drives the handle */
-
-  /* ---------- homepage scheme 2 (the earlier look is kept as backup 1: open #backup1) ---------- */
-  .stage-panel, .cat-box { display: contents; }
-  .home-view:not(.classic) { background: #e8e3da; padding: 0 clamp(.6rem, 3vw, 2.2rem) 1px; }
-  .home-view:not(.classic) .sheet { max-width: 54rem; margin: clamp(.8rem, 3vw, 1.6rem) auto clamp(1.2rem, 4vw, 2.5rem); background: #fff; border: 2px solid #000; border-radius: 3px; padding: clamp(.9rem, 4vw, 2rem) clamp(.9rem, 4vw, 2rem) 3rem; }
-  .home-view:not(.classic) .stage-panel { display: block; background: #a6b190; padding-bottom: clamp(1.2rem, 5vw, 2.6rem); }
-  .home-view:not(.classic) .hero-stack { margin: 0; padding-bottom: 2.5rem; }
-  .home-view:not(.classic) .hero-stack::before, .home-view:not(.classic) .hero-stack::after { display: none; }
-  .home-view:not(.classic) .hero-text { padding-top: 3rem; }
-  .home-view:not(.classic) .quote { color: #4a5340; }
-  .home-view:not(.classic) .rule { background: #4a5340; }
-  .home-view:not(.classic) .topnav { background: #e8e3da; box-shadow: none; }
-  .home-view:not(.classic) .cat-box { display: block; background: #fff; border: 2px solid #000; border-radius: 2px; margin: 0 clamp(.9rem, 5vw, 2.6rem); padding: clamp(1.2rem, 4vw, 2.2rem) clamp(1rem, 4vw, 2.2rem) clamp(1.4rem, 4vw, 2.4rem); }
-  .home-view:not(.classic) .collections-head { margin: 0 0 2.2rem; }
-
-  /* ---------- 3D carousel (cover flow) ---------- */
-  .carousel { position: relative; perspective: 1500px; margin: 1.5rem 0 4.5rem; height: clamp(11rem, 36vw, 15rem); touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; overflow: hidden; }
-  .carousel.dragging { cursor: grabbing; }
-  .ring { position: absolute; left: 50%; top: 50%; width: clamp(9rem, 29vw, 13.5rem); aspect-ratio: 4 / 3; margin: calc(clamp(9rem, 29vw, 13.5rem) * -.4) 0 0 calc(clamp(9rem, 29vw, 13.5rem) * -.5); transform-style: preserve-3d; }
-  .cslide { position: absolute; inset: 0; margin: 0; background: #fff; border: 2px solid #000; border-radius: 2px; padding: .35rem; backface-visibility: hidden; -webkit-backface-visibility: hidden; will-change: transform, opacity;
-    -webkit-box-reflect: below 3px linear-gradient(transparent 62%, rgba(255, 255, 255, .28)); }
-  .cslide img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
-  .cnav { position: absolute; top: 50%; translate: 0 -50%; z-index: 3; width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 1px solid #000; background: rgba(255,255,255,.9); color: #000; font: 400 1.5rem/1 Georgia, serif; cursor: pointer; }
-  .cnav:hover { background: #000; color: #fff; }
-  .cnav:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-  .cnav.prev { left: 0; } .cnav.next { right: 0; }
-  /* the opening section: a warm cream panel reaching the edges of the white sheet */
-  .top-band { display: none; }   /* the dark strip under the menu is switched off */
-  @media (max-width: 760px) { .top-band { height: .625rem; } }
-  .hero-stack::before, .hero-stack::after { content: ''; position: absolute; left: calc(50% - 50vw); width: 100vw; pointer-events: none; }   /* both reach the edges of the screen */
-  .hero-stack::before { z-index: -1; top: 0; bottom: 0; background: #fff8ed; }
-  .hero-stack::after { z-index: 2; bottom: -1px; height: clamp(5rem, 15vw, 9.5rem);
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0,12 C8,58 25,70 80,70 C200,68 330,62 420,66 C458,68 488,80 500,93 C512,80 542,68 580,66 C670,62 800,68 920,70 C975,70 992,58 1000,12 L1000,100 L0,100 Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }   /* the cream ends in a brace-shaped edge */
-  .hero-stack { display: grid; position: relative; isolation: isolate; padding-bottom: 8rem; margin: -3.25rem calc(-1 * clamp(1.1rem, 6vw, 3.5rem)) 0; }
-  .hero-text { grid-area: 1 / 1; position: relative; z-index: 1; align-self: start; padding: 3.25rem clamp(1.1rem, 6vw, 3.5rem) 0; }
-  @media (max-width: 760px) { .hero-stack { margin-top: -2.5rem; } .hero-text { padding-top: 2.5rem; } }
-  .piece { grid-area: 1 / 1; position: relative; z-index: 0; height: calc(min(78vh, 34rem) + 75vh); margin: 0; }
-  .piece-stick { position: sticky; top: 2.9rem; height: min(78vh, 34rem); }
-  #pieceCanvas { display: block; width: 100%; height: 100%; filter: drop-shadow(0 .9rem 1.2rem rgba(45,55,75,.26)); }
-  .navright { display: flex; align-items: center; flex-wrap: wrap; gap: .3rem clamp(1rem, 3vw, 1.8rem); }
-  .langs { display: inline-flex; align-items: center; gap: .15rem; }
-  .langs button { font: 600 .62rem "Josefin Sans", "Century Gothic", Arial, sans-serif; letter-spacing: .22em; text-indent: .22em; color: var(--muted); background: none; border: 0; border-bottom: 1px solid transparent; padding: .25rem .3rem; cursor: pointer; }
-  .langs button:hover { color: var(--ink); }
-  .langs button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink); }
-  .langs button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-  .langs-host { display: flex; justify-content: flex-end; margin: -.4rem 0 .6rem; }
-  .piece-msg { position: absolute; inset: auto 1rem 1rem; margin: 0; font-size: .8rem; color: #8a3b3b; text-align: center; }
-  .collections-head { text-align: center; margin: 1.5rem 0 4.5rem; }
-  .collections-head h2 { font-family: var(--serif, inherit); font-weight: 300; letter-spacing: .32em; text-transform: uppercase; font-size: clamp(1.05rem, 3.4vw, 1.5rem); margin: .9rem 0 0; }
-  .collections-head .flourish { width: min(15rem, 60%); }
-  .rv { opacity: 0; transform: translateY(2.2rem); filter: blur(6px); transition: opacity 1.1s cubic-bezier(.2,.7,.2,1), transform 1.1s cubic-bezier(.2,.7,.2,1), filter 1.1s ease; }
-  .rv.in { opacity: 1; transform: none; filter: none; }
-  .tiles .rv:nth-child(2) { transition-delay: .18s; } .tiles .rv:nth-child(3) { transition-delay: .36s; }
-  @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; filter: none; transition: none; } }
-  .piece-link {
-    position: absolute; left: 50%; bottom: .6rem; transform: translateX(-50%); white-space: nowrap;
-    opacity: 0; pointer-events: none; transition: opacity .3s;
-    font-family: "Josefin Sans", "Century Gothic", Arial, sans-serif; font-weight: 600; font-size: .66rem; letter-spacing: .45em; text-indent: .45em; text-transform: uppercase;
-    color: #5d6166; text-decoration: none; padding-bottom: .25rem; border-bottom: 1px solid #b4b7ba;
-  }
-  .piece-link.on { opacity: 1; pointer-events: auto; }
-  .piece-link:hover { color: var(--ink); border-bottom-color: var(--ink); }
-  .piece-link:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
-  .tiles { display: grid; gap: 1.4rem; margin-top: 1.5rem; }
-  .tile { display: block; color: inherit; }
-  .tile img { display: block; width: 100%; height: auto; transition: opacity .3s; }
-  .tile:hover img { opacity: .9; }
-  .tile:focus-visible, .bespoke:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
-  .sep { border: 0; border-top: 1px solid #dcdddd; margin: 3.5rem 0; }
-  .bespoke { display: inline-block; margin: 1.5rem 0 3.25rem; }
-  .bespoke { perspective: 1100px; }
-  .flip { display: block; position: relative; width: clamp(12.1rem, 37.4vw, 15.95rem); aspect-ratio: 520 / 676; transform-style: preserve-3d; transform: rotateY(180deg); transition: transform 1s cubic-bezier(.2, .7, .2, 1); }
-  .flip img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-  .flip .back { transform: rotateY(180deg); object-fit: contain; filter: drop-shadow(0 .5rem .9rem rgba(40, 20, 20, .28)); }   /* the card turns over to show its back */
-  .bespoke:hover .flip, .bespoke:focus-visible .flip { transform: rotateY(0deg); }   /* the card starts face down and turns to reveal the Bespoke Program */
-  @media (prefers-reduced-motion: reduce) { .flip { transition: none; } }
-  .contact { scroll-margin-top: 4rem; }
-  .contact h2 { margin: 0 0 .9rem; font-size: 1.05rem; font-weight: 500; letter-spacing: .4em; text-indent: .4em; text-transform: uppercase; color: #35373a; }
-  .contact p { margin: 0; color: var(--muted); }
-  @media (max-width: 760px) {
-    .sheet { margin-block: 0 2rem; padding-block: 2.5rem 2.75rem; }
-    .hero-copy { font-size: 1.1rem; }
-    .hero-title { letter-spacing: .2em; text-indent: .2em; }
-    .navlink { letter-spacing: .35em; }
-  }
 </style>
+<style>[hidden]{display:none!important}</style>
+</head>
+<body>
 
-<div class="home-view" id="viewHome" hidden>
-  <div data-nav></div>
-  <div class="top-band" aria-hidden="true"></div>
-  <main class="sheet">
-    <div class="stage-panel">
-    <div class="hero-stack">
-    <div class="hero-text">
-    <svg class="flourish" viewBox="0 0 300 24" aria-hidden="true"><g fill="currentColor">
-      <path d="M0 12L90 9.6V14.4Z"/><path d="M300 12L210 9.6V14.4Z"/>
-      <path d="M90 12L98 9.8 106 12 98 14.2Z"/><path d="M210 12L202 9.8 194 12 202 14.2Z"/>
-      <path d="M106 12L112 8.6 118 12 112 15.4Z"/><path d="M194 12L188 8.6 182 12 188 15.4Z"/>
-      <circle cx="128" cy="12" r="6.6"/><circle cx="172" cy="12" r="6.6"/><circle cx="150" cy="12" r="9.4"/></g></svg>
-    <h1 class="hero-title" data-i18n="hero_title">Interior Hardware</h1>
-    <p class="hero-copy" data-i18n-html="hero_copy">Crafted with the best materials, to make an artistic statement.<br>This hardware is not meant to be ordinary under any circumstance.<br>It’s all about original and outstanding designs, like nothing else.</p>
-    <img class="palm" src="palm.png" width="78" height="84" alt="" decoding="async">
-    <p class="quote" data-i18n="quote1">“Inspired by nature and human intellect’s ability to conceive beauty”</p>
-    <span class="rule"></span>
-    </div>
-    <section class="piece" id="piece" aria-label="The Zephyrus handle, turning as you scroll" data-i18n-aria="piece_aria">
-      <div class="piece-stick">
-        <canvas id="pieceCanvas" aria-hidden="true"></canvas>
-        <p class="piece-msg" id="pieceMsg" hidden></p>
-      </div>
-    </section>
-    </div>
-    <div class="cat-box">
-    <div class="collections-head rv"><svg class="flourish" viewBox="0 0 300 24" aria-hidden="true"><g fill="currentColor"><path d="M0 12L90 9.6V14.4Z"/><path d="M300 12L210 9.6V14.4Z"/><path d="M90 12L98 9.8 106 12 98 14.2Z"/><path d="M210 12L202 9.8 194 12 202 14.2Z"/><circle cx="150" cy="12" r="7"/></g></svg><h2 data-i18n="collections">The Collections</h2></div>
-    <div class="tiles">
-      <a class="tile rv" href="#handles"><img src="tile-handles.jpg" width="1400" height="839" alt="Handles" data-tr-alt="Handles" decoding="async"></a>
-      <a class="tile rv" href="#knobs"><img src="tile-knobs.jpg" width="1397" height="830" alt="Knobs" data-tr-alt="Knobs" decoding="async"></a>
-      <a class="tile rv" href="#hangers"><img src="tile-hangers.jpg" width="1300" height="825" alt="Hangers" data-tr-alt="Hangers" decoding="async"></a>
-    </div>
-    </div>
-    </div>
-    <hr class="sep">
-    <a class="bespoke" href="#bespoke"><span class="flip"><img class="front" src="bespoke.jpg" width="520" height="676" alt="Bespoke program" data-i18n-alt="bespoke" decoding="async"><img class="back" src="card-back.png" width="405" height="612" alt="" decoding="async"></span></a>
-    <p class="quote" data-i18n="quote2">“Timeless designs, refined shapes, details; because taste, matters”</p>
-    <span class="rule"></span>
-    <hr class="sep">
-    <div class="carousel" id="carousel" role="region" aria-roledescription="carousel" aria-label="Gallery" data-i18n-aria="gallery">
-      <div class="ring" id="ring"><figure class="cslide"><img src="gallery/g1.jpg" width="800" height="600" alt="Product photograph" data-i18n-alt="photo" decoding="async" draggable="false"></figure><figure class="cslide"><img src="gallery/g2.jpg" width="800" height="600" alt="Product photograph" data-i18n-alt="photo" decoding="async" draggable="false"></figure><figure class="cslide"><img src="gallery/g3.jpg" width="800" height="600" alt="Product photograph" data-i18n-alt="photo" decoding="async" draggable="false"></figure><figure class="cslide"><img src="gallery/g4.jpg" width="800" height="600" alt="Product photograph" data-i18n-alt="photo" decoding="async" draggable="false"></figure><figure class="cslide"><img src="gallery/g5.jpg" width="800" height="600" alt="Product photograph" data-i18n-alt="photo" decoding="async" draggable="false"></figure><figure class="cslide"><img src="gallery/g6.jpg" width="800" height="600" alt="Product photograph" data-i18n-alt="photo" decoding="async" draggable="false"></figure><figure class="cslide"><img src="gallery/g7.jpg" width="800" height="600" alt="Product photograph" data-i18n-alt="photo" decoding="async" draggable="false"></figure><figure class="cslide"><img src="gallery/g8.jpg" width="800" height="600" alt="Product photograph" data-i18n-alt="photo" decoding="async" draggable="false"></figure></div>
-      <button type="button" class="cnav prev" id="cPrev" aria-label="Previous" data-i18n-aria="prev">‹</button>
-      <button type="button" class="cnav next" id="cNext" aria-label="Next" data-i18n-aria="next">›</button>
-    </div>
-    <section class="contact" id="contact"><h2 data-i18n="contact">Contact</h2><p data-i18n="contact_text">Contact details will be added here.</p></section>
-  </main>
-</div>
 
 <div class="models-view" id="viewModels" hidden>
-  <div data-nav></div>
-  <div class="top-band" aria-hidden="true"></div>
   <header class="masthead">
     <div class="band marble">
       <h1 class="mast-title">
         <svg class="orn" viewBox="0 0 56 10" aria-hidden="true"><path d="M0 5H44" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M50 .5L55.500 5 50 9.500 44.500 5z" fill="currentColor"/></svg>
-        <span id="mastName">Handles</span>
+        <span>Handles</span>
         <svg class="orn r" viewBox="0 0 56 10" aria-hidden="true"><path d="M0 5H44" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M50 .5L55.500 5 50 9.500 44.500 5z" fill="currentColor"/></svg>
       </h1>
     </div>
     <div class="band paper"><img class="mast-art" src="anatomy.png" width="366" height="560" alt="" decoding="async"></div>
-    <div class="band plain" id="bandGreek"><p class="mast-greek" lang="el" id="greekText">χειρίζεται</p></div>
+    <div class="band plain"><p class="mast-greek" lang="el">χειρίζεται</p></div>
   </header>
   <div class="models-inner">
-    <p class="mnote" id="mcount" data-i18n="loading_models">Loading models</p>
+    <p class="mnote" id="mcount">Loading models</p>
     <div class="grid" id="grid"></div>
   </div>
 </div>
 
-<div class="models-view" id="viewBespoke" hidden>
-  <div data-nav></div>
-  <div class="top-band" aria-hidden="true"></div>
-  <header class="masthead">
-    <div class="band marble">
-      <h1 class="mast-title">
-        <svg class="orn" viewBox="0 0 56 10" aria-hidden="true"><path d="M0 5H44" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M50 .5L55.500 5 50 9.500 44.500 5z" fill="currentColor"/></svg>
-        <span data-i18n="bespoke">Bespoke program</span>
-        <svg class="orn r" viewBox="0 0 56 10" aria-hidden="true"><path d="M0 5H44" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M50 .5L55.500 5 50 9.500 44.500 5z" fill="currentColor"/></svg>
-      </h1>
-    </div>
-  </header>
-  <div class="models-inner">
-    <p class="mnote" data-i18n="bespoke_soon">This section is coming soon.</p>
-  </div>
-</div>
-
 <div class="app" id="viewConfig" hidden>
-  <aside class="panel" aria-label="Configurator" data-i18n-aria="configurator">
-    <div class="langs-host" data-langs></div>
-    <a class="back" id="backLink" href="#handles">‹ Handles</a>
+  <aside class="panel" aria-label="Configurator">
+    <a class="back" href="#models">‹ All models</a>
     <section>
       <h1 class="title" id="pname"></h1>
       <p class="code" id="pcode"></p>
@@ -418,7 +248,7 @@
     <div id="options" style="display:flex;flex-direction:column;gap:1.75rem"></div>
 
     <section>
-      <p class="eyebrow" data-i18n="size">Size</p>
+      <p class="eyebrow">Size</p>
       <dl class="specs" id="specs"></dl>
     </section>
 
@@ -427,8 +257,8 @@
   <main class="stage-wrap">
     <div id="stage"></div>
     <div class="tag" id="tag"></div>
-    <div class="hint" data-i18n="hint">Drag to turn and tilt · scroll to zoom</div>
-    <div class="status" id="status" role="status"><span id="statusText" data-i18n="loading">Loading</span><div class="bar"><i id="barFill"></i></div></div>
+    <div class="hint">Drag to turn and tilt · scroll to zoom</div>
+    <div class="status" id="status" role="status"><span id="statusText">Loading</span><div class="bar"><i id="barFill"></i></div></div>
   </main>
 </div>
 
@@ -445,90 +275,13 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const $ = (id) => document.getElementById(id);
-
-/* ---------- languages: English, German, Italian ---------- */
-const LANGS = ['en', 'de', 'it'];
-let lang = 'en';
-try {
-  const saved = localStorage.getItem('lang');
-  if (LANGS.includes(saved)) lang = saved;
-  else { const n = (navigator.language || 'en').slice(0, 2).toLowerCase(); if (LANGS.includes(n)) lang = n; }
-} catch (e) { /* storage unavailable: stay on English */ }
-const UI = {
-  en: {
-    hero_title: 'Interior Hardware',
-    hero_copy: 'Crafted with the best materials, to make an artistic statement.<br>This hardware is not meant to be ordinary under any circumstance.<br>It’s all about original and outstanding designs, like nothing else.',
-    quote1: '“Inspired by nature and human intellect’s ability to conceive beauty”',
-    quote2: '“Timeless designs, refined shapes, details; because taste, matters”',
-    collections: 'The Collections', bespoke: 'Bespoke program', contact: 'Contact', contact_text: 'Contact details will be added here.',
-    piece_aria: 'The Zephyrus handle, turning as you scroll', configurator: 'Configurator', size: 'Size',
-    hint: 'Drag to turn and tilt · scroll to zoom', loading: 'Loading', loading_model: 'Loading model', loading_models: 'Loading models',
-    model_fail: 'The model could not be loaded. Reload the page to try again.', list_fail: 'The product list could not be loaded. Reload the page to try again.',
-    no3d: 'This browser could not start 3D graphics.', preparing: 'Preparing preview', more: 'More models coming',
-    soon: 'Models for this category are coming soon', one_model: 'model', many_models: 'models', angle: 'Angle', tilt: 'Tilt',
-    bespoke_soon: 'This section is coming soon.', photo: 'Product photograph', gallery: 'Gallery', prev: 'Previous', next: 'Next', open_cfg: 'open configurator', preview: 'preview', home: 'Home', main: 'Main', language: 'Language'
-  },
-  de: {
-    hero_title: 'Interior Hardware',
-    hero_copy: 'Gefertigt aus den besten Materialien, um ein künstlerisches Statement zu setzen.<br>Diese Beschläge sind unter keinen Umständen gewöhnlich.<br>Es geht um originelle, herausragende Designs, wie nichts anderes.',
-    quote1: '„Inspiriert von der Natur und der Fähigkeit des menschlichen Geistes, Schönheit zu erschaffen“',
-    quote2: '„Zeitloses Design, raffinierte Formen, Details – weil Geschmack zählt“',
-    collections: 'Die Kollektionen', bespoke: 'Maßanfertigung', contact: 'Kontakt', contact_text: 'Die Kontaktdaten folgen hier.',
-    piece_aria: 'Der Griff Zephyrus, der sich beim Scrollen dreht', configurator: 'Konfigurator', size: 'Größe',
-    hint: 'Ziehen zum Drehen und Neigen · Scrollen zum Zoomen', loading: 'Wird geladen', loading_model: 'Modell wird geladen', loading_models: 'Modelle werden geladen',
-    model_fail: 'Das Modell konnte nicht geladen werden. Bitte die Seite neu laden.', list_fail: 'Die Produktliste konnte nicht geladen werden. Bitte die Seite neu laden.',
-    no3d: 'Dieser Browser konnte die 3D-Grafik nicht starten.', preparing: 'Vorschau wird erstellt', more: 'Weitere Modelle folgen',
-    soon: 'Modelle für diese Kategorie folgen in Kürze', one_model: 'Modell', many_models: 'Modelle', angle: 'Winkel', tilt: 'Neigung',
-    bespoke_soon: 'Dieser Bereich folgt in Kürze.', photo: 'Produktfoto', gallery: 'Galerie', prev: 'Zurück', next: 'Weiter', open_cfg: 'Konfigurator öffnen', preview: 'Vorschau', home: 'Startseite', main: 'Hauptmenü', language: 'Sprache'
-  },
-  it: {
-    hero_title: 'Interior Hardware',
-    hero_copy: 'Realizzata con i migliori materiali, per esprimere una dichiarazione artistica.<br>Questa ferramenta non è pensata per essere ordinaria in nessuna circostanza.<br>Conta solo il design originale e straordinario, come nient’altro.',
-    quote1: '«Ispirato dalla natura e dalla capacità dell’intelletto umano di concepire la bellezza»',
-    quote2: '«Design senza tempo, forme raffinate, dettagli; perché il gusto conta»',
-    collections: 'Le Collezioni', bespoke: 'Programma su misura', contact: 'Contatti', contact_text: 'I dati di contatto saranno aggiunti qui.',
-    piece_aria: 'La maniglia Zephyrus, che ruota durante lo scorrimento', configurator: 'Configuratore', size: 'Dimensioni',
-    hint: 'Trascina per ruotare e inclinare · scorri per zoomare', loading: 'Caricamento', loading_model: 'Caricamento del modello', loading_models: 'Caricamento dei modelli',
-    model_fail: 'Impossibile caricare il modello. Ricarica la pagina e riprova.', list_fail: 'Impossibile caricare l’elenco dei prodotti. Ricarica la pagina e riprova.',
-    no3d: 'Questo browser non ha potuto avviare la grafica 3D.', preparing: 'Preparazione dell’anteprima', more: 'Altri modelli in arrivo',
-    soon: 'I modelli per questa categoria arriveranno presto', one_model: 'modello', many_models: 'modelli', angle: 'Angolo', tilt: 'Inclinazione',
-    bespoke_soon: 'Questa sezione arriverà presto.', photo: 'Foto del prodotto', gallery: 'Galleria', prev: 'Precedente', next: 'Successivo', open_cfg: 'apri il configuratore', preview: 'anteprima', home: 'Home', main: 'Principale', language: 'Lingua'
-  }
-};
-/* names that come from products.json are English; this maps them to the other languages */
-const WORDS = {
-  de: { 'Handles': 'Griffe', 'Knobs': 'Knäufe', 'Hangers': 'Garderobenhaken', 'Handle': 'Griff', 'Finish': 'Oberfläche', 'Material': 'Material',
-        'Titanium insert': 'Titaneinsatz', 'Diameter': 'Durchmesser', 'Height': 'Höhe', 'Knob': 'Knauf', 'Natural glass enamel for titanium insert': 'Natürliches Glasemail für Titaneinsatz', 'Aluminium': 'Aluminium', 'Stainless steel': 'Edelstahl', 'Titanium': 'Titan', 'Apple green': 'Apfelgrün',
-        'Pink': 'Rosa', 'Bronze': 'Bronze', 'Ocean blue': 'Ozeanblau', 'Platinum blue': 'Platinblau', 'Length': 'Länge', 'Width': 'Breite', 'Projection': 'Ausladung' },
-  it: { 'Handles': 'Maniglie', 'Knobs': 'Pomelli', 'Hangers': 'Appendiabiti', 'Handle': 'Maniglia', 'Finish': 'Finitura', 'Material': 'Materiale',
-        'Titanium insert': 'Inserto in titanio', 'Diameter': 'Diametro', 'Height': 'Altezza', 'Knob': 'Pomello', 'Natural glass enamel for titanium insert': 'Smalto di vetro naturale per inserto in titanio', 'Aluminium': 'Alluminio', 'Stainless steel': 'Acciaio inox', 'Titanium': 'Titanio', 'Apple green': 'Verde mela',
-        'Pink': 'Rosa', 'Bronze': 'Bronzo', 'Ocean blue': 'Blu oceano', 'Platinum blue': 'Blu platino', 'Length': 'Lunghezza', 'Width': 'Larghezza', 'Projection': 'Sporgenza' }
-};
-const t = (k) => (UI[lang] && UI[lang][k]) || UI.en[k] || k;
-const tr = (w) => (WORDS[lang] && WORDS[lang][w]) || w;
-function langsHtml() {
-  return '<div class="langs" role="group" aria-label="' + t('language') + '">'
-    + LANGS.map((l) => `<button type="button" data-lang="${l}" lang="${l}" aria-pressed="${l === lang}">${l.toUpperCase()}</button>`).join('') + '</div>';
-}
-function applyStaticText() {
-  document.documentElement.lang = lang;
-  document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
-  document.querySelectorAll('[data-i18n-html]').forEach((el) => { el.innerHTML = t(el.dataset.i18nHtml); });
-  document.querySelectorAll('[data-i18n-aria]').forEach((el) => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
-  document.querySelectorAll('[data-i18n-alt]').forEach((el) => { el.alt = t(el.dataset.i18nAlt); });
-  document.querySelectorAll('[data-tr-alt]').forEach((el) => { el.alt = tr(el.dataset.trAlt); });
-}
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* The turntable turns freely through 360°. The tilt (camera elevation) runs from the side view (0°) up to the top view (90°) and stops at both. */
 const ELEV_MIN = 0, ELEV_MAX = 90;
 let elevDeg = 45;         // current camera elevation in degrees
 let rotDeg = 0;           // current turntable angle in degrees
 let rotTarget = 0, elevTarget = 45, rotVel = 0;   // where the motion is heading; the view eases toward it
-/* declared here, early, because the animation loop below starts running while the page is still loading */
-let piece = null, pieceFailed = false;
-const lerp = (a, b, t) => a + (b - a) * t;
-const smooth01 = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-let view = 'home';        // which page is showing: 'home', 'models' (a category's model grid) or 'config' (configurator)
+let view = 'models';      // which page is showing: 'models' (selection) or 'config' (configurator)
 
 const stageEl = $('stage'), statusEl = $('status'), statusText = $('statusText'), barFill = $('barFill');
 function setStatus(text, pct) {
@@ -543,7 +296,7 @@ let renderer;
 try {
   renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
 } catch (e) {
-  setStatus(t('no3d'));
+  setStatus('This browser could not start 3D graphics.');
   throw e;
 }
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -617,29 +370,6 @@ function makeCastTexture() {
 }
 const castTexture = makeCastTexture();
 
-/* brushed steel: very fine parallel lines running in one direction */
-function makeBrushedTexture() {
-  const w = 8, h = 192, c = document.createElement('canvas'); c.width = w; c.height = h;
-  const g = c.getContext('2d'), img = g.createImageData(w, h);
-  let prev = 0.5;
-  for (let y = 0; y < h; y++) {
-    prev = prev * 0.2 + Math.random() * 0.8;               // each hair-line a little different from its neighbour
-    const v = Math.round(255 * (0.35 + 0.65 * prev));
-    for (let x = 0; x < w; x++) { const o = (y * w + x) * 4; img.data[o] = img.data[o + 1] = img.data[o + 2] = v; img.data[o + 3] = 255; }
-  }
-  g.putImageData(img, 0, 0);
-  const tex = new THREE.CanvasTexture(c);
-  tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.anisotropy = 8;
-  return tex;
-}
-const brushedTexture = makeBrushedTexture();
-/* straight brushing: the texture changes only across the disc, so the lines all run the same way */
-function addLinearUV(geo, tile) {
-  const p = geo.attributes.position, uv = new Float32Array(p.count * 2);
-  for (let i = 0; i < p.count; i++) { uv[i * 2] = p.getX(i) / tile; uv[i * 2 + 1] = p.getZ(i) / tile; }
-  geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
-}
-
 /* the model has no UVs: project the texture from whichever axis each surface faces most */
 function addBoxUV(geo, tile) {
   const p = geo.attributes.position, n = geo.attributes.normal, uv = new Float32Array(p.count * 2);
@@ -675,9 +405,6 @@ function stepTweens(now) {
 const loader = new GLTFLoader();
 const cache = new Map();            // product id -> { root, material }
 let products = [];
-let categories = [];
-let featuredId = null;
-const catById = (id) => categories.find((c) => c.id === id);
 let current = null;                 // { product, entry }
 const chosen = {};                  // option id -> choice id, for the current product
 
@@ -694,31 +421,21 @@ async function loadModel(product) {
      anything not named in product.parts uses the body material. */
   const materials = {};
   (product.parts || ['body']).forEach((part) => {
-    const enamel = part === 'enamel';   // satin enamel: a fine, slight grain and a soft sheen, so the colours read true
-    const fx = product.fixed && product.fixed[part];
-    if (fx && fx.brushed) {             // a part with one fixed material, here brushed steel
-      materials[part] = new THREE.MeshStandardMaterial({ color: fx.color, metalness: fx.metalness, roughness: fx.roughness, envMapIntensity: 1.1,
-        side: THREE.DoubleSide, bumpMap: brushedTexture, bumpScale: 0.5, roughnessMap: brushedTexture });
-      materials[part].userData.brushed = true;
-      return;
-    }
     materials[part] = new THREE.MeshStandardMaterial({
-      metalness: part === 'body' ? 1 : 0.9, roughness: part === 'body' ? 0.5 : 0.3, envMapIntensity: enamel ? 0.75 : 1.1, side: THREE.DoubleSide,
-      bumpMap: castTexture, bumpScale: enamel ? 0.12 : 0.25, roughnessMap: castTexture   // the same fine cast grain on every part, lighter on the enamel
+      metalness: part === 'body' ? 1 : 0.9, roughness: part === 'body' ? 0.5 : 0.3, envMapIntensity: 1.1, side: THREE.DoubleSide,
+      bumpMap: castTexture, bumpScale: 0.25, roughnessMap: castTexture   // the same fine cast grain on every part
     });
   });
   gltf.scene.traverse((o) => {
     if (o.isMesh) {
       const part = materials[o.name] ? o.name : 'body';
       o.userData.part = part;
-      if (materials[part].userData.brushed) addLinearUV(o.geometry, 0.011); else addBoxUV(o.geometry, 0.005);   // grain repeats every 5 mm, very fine
+      addBoxUV(o.geometry, 0.005);   // texture repeats every 5 mm, so the grain is very fine
       o.material = materials[part]; o.castShadow = true; o.receiveShadow = true;
     }
   });
-  gltf.scene.rotation.order = 'ZYX';   // x first, then y, then z: a turn in the picture plane (rotateZ) is applied last
   gltf.scene.rotation.x = THREE.MathUtils.degToRad(product.rotateX || 0);
   gltf.scene.rotation.z = THREE.MathUtils.degToRad(product.rotateZ || 0);
-  gltf.scene.rotation.y = THREE.MathUtils.degToRad(product.rotateY || 0);   // turns an upright piece so its front faces the viewer
   const root = new THREE.Group();
   root.add(gltf.scene);
   root.updateMatrixWorld(true);
@@ -774,7 +491,7 @@ function renderModels() {
     b.setAttribute('aria-pressed', String(current?.product.id === p.id));
     b.innerHTML = '<b></b><span></span>';
     b.firstChild.textContent = p.name;
-    b.lastChild.textContent = p.code + ' · ' + tr(p.category);
+    b.lastChild.textContent = p.code + ' · ' + p.category;
     b.addEventListener('click', () => selectProduct(p.id));
     return b;
   }));
@@ -785,7 +502,7 @@ function renderOptions(product) {
     const fs = document.createElement('fieldset');
     fs.className = 'choices';
     const lg = document.createElement('legend');
-    lg.className = 'eyebrow'; lg.textContent = tr(opt.label);
+    lg.className = 'eyebrow'; lg.textContent = opt.label;
     fs.append(lg);
     opt.choices.forEach((ch) => {
       const label = document.createElement('label');
@@ -801,7 +518,7 @@ function renderOptions(product) {
       const sw = document.createElement('span'); sw.className = 'sw';
       const dot = document.createElement('span'); dot.className = 'dot';
       dot.style.background = `linear-gradient(135deg, ${ch.swatch[0]} 0%, ${ch.swatch[1]} 100%)`;
-      const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = tr(ch.name);
+      const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = ch.name;
       sw.append(dot, nm);
       label.append(input, sw);
       fs.append(label);
@@ -809,7 +526,7 @@ function renderOptions(product) {
     return fs;
   }));
   specsEl.replaceChildren(...product.dimensions.flatMap((d) => {
-    const dt = document.createElement('dt'); dt.textContent = tr(d.label);
+    const dt = document.createElement('dt'); dt.textContent = d.label;
     const dd = document.createElement('dd'); dd.textContent = d.value + ' ' + d.unit;
     return [dt, dd];
   }));
@@ -817,9 +534,9 @@ function renderOptions(product) {
 
 function updateTag() {
   if (!current) return;
-  const names = current.product.options.map((o) => o.choices.find((c) => c.id === chosen[o.id])?.name).filter(Boolean).map(tr);
-  const deg = current.product.turnLimit ? Math.round(rotDeg) : Math.round(((rotDeg % 360) + 360) % 360);   // limited pieces show a signed angle
-  $('tag').textContent = current.product.code + (names.length ? ' · ' + names.join(' · ') : '') + '\n' + t('angle') + ' ' + deg + '° · ' + t('tilt') + ' ' + Math.round(elevDeg) + '°';
+  const names = current.product.options.map((o) => o.choices.find((c) => c.id === chosen[o.id])?.name).filter(Boolean);
+  const deg = Math.round(((rotDeg % 360) + 360) % 360);
+  $('tag').textContent = current.product.code + (names.length ? ' · ' + names.join(' · ') : '') + '\nAngle ' + deg + '° · Tilt ' + Math.round(elevDeg) + '°';
 }
 
 function setHash() {
@@ -831,13 +548,13 @@ function setHash() {
 async function selectProduct(id, wantedChoices = {}) {
   const product = products.find((p) => p.id === id) || products[0];
   if (current && current.product.id === product.id) return;
-  setStatus(t('loading_model'), 0);
+  setStatus('Loading model', 0);
   let entry;
   try {
     entry = await loadModel(product);
   } catch (err) {
     console.error(err);
-    setStatus(t('model_fail'));
+    setStatus('The model could not be loaded. Reload the page to try again.');
     return;
   }
   setStatus('');
@@ -852,8 +569,6 @@ async function selectProduct(id, wantedChoices = {}) {
   rotDeg = rotTarget = rotVel = 0;
   turntable.rotation.y = 0;
   product.options.forEach((o) => applyChoice(o, o.choices.find((c) => c.id === chosen[o.id]), true));
-  const cat = catById(product.categoryId);
-  if (cat) { $('backLink').href = '#' + cat.id; $('backLink').textContent = '‹ ' + tr(cat.name); }
   $('pname').textContent = product.name;
   $('pcode').textContent = product.code;
   renderModels(); renderOptions(product); updateTag(); setHash();
@@ -933,24 +648,19 @@ new ResizeObserver(resize).observe(stageEl);
 resize();
 
 let last = performance.now();
-function tick(now) {
+renderer.setAnimationLoop((now) => {
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
   stepTweens(now);
-  if (view === 'home') { renderPiece(dt); return; }
   if (view !== 'config') return;
   if (!dragging) {                                    // glide on after release, slowing down smoothly
     if (Math.abs(rotVel) > 1) { rotTarget += rotVel * dt; rotVel *= Math.exp(-dt * 2.2); } else rotVel = 0;
   }
-  const lim = current && current.product.turnLimit;   // a piece that may only swing this far either side of the front (degrees)
-  if (lim) { if (rotTarget > lim) { rotTarget = lim; if (rotVel > 0) rotVel = 0; } else if (rotTarget < -lim) { rotTarget = -lim; if (rotVel < 0) rotVel = 0; } }
   const ease = reduce ? 1 : 1 - Math.exp(-dt * 6);    // how quickly the view catches up with its target
   if (Math.abs(rotTarget - rotDeg) > 0.005) setRotation(rotDeg + (rotTarget - rotDeg) * ease);
   if (Math.abs(elevTarget - elevDeg) > 0.005) setElevation(elevDeg + (elevTarget - elevDeg) * ease);
   controls.update();
   renderer.render(scene, camera);
-}
-/* one failing frame must never stop the loop */
-renderer.setAnimationLoop((now) => { try { tick(now); } catch (err) { console.error(err); } });
+});
 
 /* ---------- start ---------- */
 function parseHash() {
@@ -964,13 +674,10 @@ function parseHash() {
 
 try {
   const res = await fetch('products.json');
-  const data = await res.json();
-  products = data.products;
-  categories = data.categories;
-  featuredId = data.featured;
+  products = (await res.json()).products;
 } catch (err) {
   console.error(err);
-  $('mcount').textContent = t('list_fail');
+  $('mcount').textContent = 'The product list could not be loaded. Reload the page to try again.';
   $('viewModels').hidden = false;
   throw err;
 }
@@ -1021,7 +728,7 @@ function renderPreview(product, entry) {
   sc.add(holder);
 
   const cam = new THREE.PerspectiveCamera(28, W / H, 0.01, 10);
-  const view3 = { ...product.camera, distance: product.previewDistance || product.camera.distance, elevation: product.previewElevation || 42, azimuth: 20 };   // previewDistance: a closer picture for large models
+  const view3 = { ...product.camera, elevation: 30, azimuth: 20 };
   cam.position.copy(camPos(view3));
   cam.lookAt(...product.camera.target);
   r.render(sc, cam);
@@ -1030,29 +737,25 @@ function renderPreview(product, entry) {
   return url;
 }
 
-const shots = new Map();      // product id -> .shot element on the category page
-const previews = new Map();   // product id -> finished preview picture
-let cardsFor = null;          // which category the grid currently shows
-
-function buildCards(cat) {
-  cardsFor = cat.id;
-  shots.clear();
-  const list = products.filter((p) => p.categoryId === cat.id);
-  $('mcount').textContent = list.length ? list.length + ' ' + (list.length === 1 ? t('one_model') : t('many_models')) : t('soon');
-  const cards = list.map((p, i) => {
+const shots = new Map();   // product id -> .shot element
+let cardsBuilt = false;
+function buildCards() {
+  cardsBuilt = true;
+  $('mcount').textContent = products.length + (products.length === 1 ? ' model' : ' models');
+  const cards = products.map((p) => {
     const a = document.createElement('a');
     a.className = 'card';
     a.href = '#' + p.id;
-    a.setAttribute('aria-label', p.name + ' ' + p.code + ', ' + t('open_cfg'));
-        const shot = document.createElement('div');
+    a.setAttribute('aria-label', p.name + ' ' + p.code + ', open configurator');
+    a.style.backgroundPosition = ((products.indexOf(p) * 37 + 20) % 100) + '% 50%';   // each card shows a different part of the marble
+    const shot = document.createElement('div');
     shot.className = 'shot';
-    shot.innerHTML = '<span></span><img alt="">';
-    shot.firstChild.textContent = t('preparing');
-    shot.lastChild.alt = p.name + ' ' + t('preview');
+    shot.innerHTML = '<span>Preparing preview</span><img alt="">';
+    shot.lastChild.alt = p.name + ' preview';
     const meta = document.createElement('div');
     meta.className = 'cmeta';
     const h = document.createElement('h2'); h.className = 'cname'; h.textContent = p.name;
-    const c = document.createElement('p'); c.className = 'ccode'; c.textContent = p.code + ' · ' + tr(p.category);
+    const c = document.createElement('p'); c.className = 'ccode'; c.textContent = p.code + ' · ' + p.category;
     meta.append(h, c);
     const finish = p.options.find((o) => o.id === 'finish');
     if (finish) {
@@ -1061,35 +764,28 @@ function buildCards(cat) {
       finish.choices.forEach((ch) => {
         const d = document.createElement('i');
         d.style.background = `linear-gradient(135deg, ${ch.swatch[0]} 0%, ${ch.swatch[1]} 100%)`;
-        d.title = tr(ch.name);
+        d.title = ch.name;
         dots.append(d);
       });
       meta.append(dots);
     }
-    const panel = document.createElement('div');
-    panel.className = 'cpanel';
-    panel.append(shot, meta);
-    a.append(panel);
+    a.append(shot, meta);
     shots.set(p.id, shot);
     return a;
   });
-  if (list.length) {
-    const ghost = document.createElement('div');
-    ghost.className = 'card ghost';
-    ghost.textContent = t('more');
-    cards.push(ghost);
-  }
-  $('grid').replaceChildren(...cards);
-  makePreviews(list, cat.id);
+  const ghost = document.createElement('div');
+  ghost.className = 'card ghost';
+  ghost.textContent = 'More models coming';
+  $('grid').replaceChildren(...cards, ghost);
+  makePreviews();
 }
 
-async function makePreviews(list, catId) {
-  for (const p of list) {
+async function makePreviews() {
+  for (const p of products) {
     const shot = shots.get(p.id);
     try {
-      if (!previews.has(p.id)) previews.set(p.id, renderPreview(p, await loadModel(p)));
-      if (cardsFor !== catId || shots.get(p.id) !== shot) return;   // the visitor moved to another category meanwhile
-      shot.lastChild.src = previews.get(p.id);
+      const entry = await loadModel(p);
+      shot.lastChild.src = renderPreview(p, entry);
       shot.classList.add('ready');
     } catch (err) {
       console.error(err);
@@ -1098,177 +794,22 @@ async function makePreviews(list, catId) {
   }
 }
 
-
-/* ---------- showpiece: the featured handle as a white ghost, zooming in and turning with the scroll ---------- */
-const GHOST_VERT = `
-  varying vec3 vN; varying vec3 vV;
-  void main() {
-    vec4 mv = modelViewMatrix * vec4(position, 1.0);
-    vN = normalize(normalMatrix * normal);
-    vV = -mv.xyz;
-    gl_Position = projectionMatrix * mv;
-  }`;
-const GHOST_FRAG = `
-  uniform float uAlpha; uniform float uBack;
-  varying vec3 vN; varying vec3 vV;
-  void main() {
-    vec3 n = normalize(vN); if (!gl_FrontFacing) n = -n;
-    vec3 v = normalize(vV);
-    float ndv = clamp(dot(n, v), 0.0, 1.0);
-    float rim = pow(1.0 - ndv, 2.2);
-    float key = clamp(dot(n, normalize(vec3(-0.35, 0.75, 0.55))), 0.0, 1.0);
-    float glint = pow(clamp(dot(reflect(-v, n), normalize(vec3(-0.4, 0.8, 0.45))), 0.0, 1.0), 60.0);
-    vec3 body = vec3(1.0, 0.965, 0.915);                                  // white with a warm tint
-    vec3 edge = vec3(0.92, 0.85, 0.76);                                   // very light shade so the form still reads on the cream
-    vec3 col = mix(body, edge, rim * 0.8) + vec3(glint * 0.5, glint * 0.47, glint * 0.42);
-    float a = (0.42 + 0.55 * rim + 0.10 * key + 0.4 * glint) * mix(1.0, 0.65, uBack);
-    gl_FragColor = vec4(col, clamp(a, 0.0, 1.0) * uAlpha);
-  }`;
-
-
-function showPieceMsg(t) { const m = $('pieceMsg'); if (m) { m.textContent = t; m.hidden = false; } }
-
-async function initPiece() {
-  if (piece || pieceFailed || !featuredId) return;
-  piece = { ready: false };
-  try {
-    const product = products.find((p) => p.id === featuredId);
-    const entry = await loadModel(product);
-    const renderer2 = new THREE.WebGLRenderer({ canvas: $('pieceCanvas'), antialias: true, alpha: true });
-    renderer2.debug.onShaderError = (gl, prog, vs, fs) => { showPieceMsg('Shader error: ' + (gl.getShaderInfoLog(fs) || gl.getShaderInfoLog(vs) || '').slice(0, 300)); };
-    renderer2.setClearColor(0x000000, 0);
-    renderer2.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    const uniforms = { uAlpha: { value: 0 } };
-    const mk = (back) => new THREE.ShaderMaterial({
-      vertexShader: GHOST_VERT, fragmentShader: GHOST_FRAG,
-      uniforms: { uAlpha: uniforms.uAlpha, uBack: { value: back ? 1 : 0 } },
-      transparent: true, depthWrite: false, side: back ? THREE.BackSide : THREE.FrontSide
-    });
-    const group = entry.root.clone(true);
-    group.scale.setScalar(1);
-    const meshes = [];
-    group.traverse((o) => { if (o.isMesh) meshes.push(o); });
-    meshes.forEach((o) => {
-      const back = new THREE.Mesh(o.geometry, mk(true));   // inside faces first, then the outside: the handle looks see-through
-      back.position.copy(o.position); back.quaternion.copy(o.quaternion); back.scale.copy(o.scale);
-      back.renderOrder = 0;
-      o.material = mk(false); o.renderOrder = 1; o.castShadow = false; o.receiveShadow = false;
-      o.parent.add(back);
-    });
-    const spin = new THREE.Group();
-    spin.add(group);
-    const tilt = new THREE.Group();            // leans the piece forward, towards the visitor
-    tilt.rotation.x = THREE.MathUtils.degToRad(22);
-    tilt.add(spin);
-    const sc = new THREE.Scene();
-    sc.add(tilt);
-    const cam = new THREE.PerspectiveCamera(28, 1, 0.01, 10);
-    Object.assign(piece, { k: (product.dimensions[0].value || 126) / 126, ty: product.camera.target[1] || 0.02, renderer: renderer2, scene: sc, camera: cam, spin, uniforms, ps: 0, w: 0, h: 0, ready: true });
-  } catch (err) {
-    console.error(err);
-    pieceFailed = true;
-    showPieceMsg('Showpiece error: ' + (err && err.message ? err.message : err));
-  }
-}
-
-function renderPiece(dt) {
-  if (!piece || !piece.ready) return;
-  const track = $('piece'), stick = track.firstElementChild, scroller = $('viewHome');
-  const tr = track.getBoundingClientRect(), sr = scroller.getBoundingClientRect();
-  if (tr.bottom < sr.top - 50 || tr.top > sr.bottom + 50) return;   // out of view: nothing to draw
-  const w = stick.clientWidth, h = stick.clientHeight;
-  if (w !== piece.w || h !== piece.h) {
-    piece.w = w; piece.h = h;
-    piece.renderer.setSize(w, h, false);
-    piece.camera.aspect = w / h;
-    piece.camera.fov = piece.camera.aspect < 0.85 ? 40 : 28;
-    piece.camera.updateProjectionMatrix();
-  }
-  const stickTop = parseFloat(getComputedStyle(stick).top) || 0;
-  const range = Math.max(1, tr.height - h);
-  const raw = (sr.top + stickTop - tr.top) / range;           // below 0 while the stage is still rising into view
-  const p = Math.max(0, Math.min(1, raw));
-  piece.ps += (p - piece.ps) * (reduce ? 1 : 1 - Math.exp(-dt * 2.0));   // glide, so the motion stays silky
-  const ps = piece.ps;
-  const sm = ps * ps * ps * (ps * (ps * 6 - 15) + 10);          // smootherstep: slow start, slow finish
-  const d = lerp(0.34, 0.27, sm) * piece.k;       // zoom in
-  const el = THREE.MathUtils.degToRad(lerp(18, 30, sm));
-  const ty = piece.ty;
-  piece.camera.position.set(0, ty + d * Math.sin(el), d * Math.cos(el));
-  piece.camera.lookAt(0, ty, 0);
-  piece.spin.rotation.y = THREE.MathUtils.degToRad(25 + sm * 140);   // turn
-    piece.uniforms.uAlpha.value = 0.15 * (1 - smooth01(0.9, 1, ps));   // a faint ghost;              // lets go as the collections arrive
-  try { piece.renderer.render(piece.scene, piece.camera); } catch (e) { piece.ready = false; showPieceMsg('Render error: ' + e.message); }
-}
-
-/* ---------- navigation (the same bar on the home page and the category pages) ---------- */
-function buildNav() {
-  const html = '<nav class="topnav" aria-label="' + t('main') + '"><div class="topnav-in"><div class="navleft">'
-    + '<a class="navmark" href="#home" aria-label="' + t('home') + '">☛</a>'
-    + categories.map((c) => `<a class="navlink" href="#${c.id}" data-cat="${c.id}">${tr(c.name)}</a>`).join('')
-    + '</div><div class="navright"><a class="navlink" href="#contact">' + t('contact') + '</a>' + langsHtml() + '</div></div></nav>';
-  document.querySelectorAll('[data-nav]').forEach((host) => { host.innerHTML = html; });
-  document.querySelectorAll('[data-langs]').forEach((host) => { host.innerHTML = langsHtml(); });
-}
-/* choosing a language: every text on the page is rewritten in place, the current page stays open */
-document.addEventListener('click', (e) => {
-  const b = e.target.closest && e.target.closest('button[data-lang]');
-  if (!b || b.dataset.lang === lang) return;
-  lang = b.dataset.lang;
-  try { localStorage.setItem('lang', lang); } catch (err) { /* not saved */ }
-  applyStaticText();
-  buildNav();
-  const cat = view === 'models' ? catById(cardsFor) : null;
-  if (cat) { cardsFor = null; showCategory(cat); } else markNav(null);
-  if (view === 'config' && current) {
-    const c = catById(current.product.categoryId);
-    if (c) $('backLink').textContent = '‹ ' + tr(c.name);
-    renderOptions(current.product); renderModels(); updateTag();
-  }
-});
-function markNav(catId) {
-  document.querySelectorAll('.navlink[data-cat]').forEach((a) => {
-    if (a.dataset.cat === catId) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
-  });
-}
-
-/* ---------- routing ----------
-   (empty) or #home   the home page          #contact   the home page, scrolled to the contact block
-   #handles, #knobs, #hangers   a category's model grid
-   #mnmb010 or #mnmb010-titanium   a model's configurator */
+/* ---------- routing: #models is the selection page, #mnmb010 or #mnmb010-titanium opens a configurator ---------- */
 function showView(v) {
   view = v;
-  $('viewHome').hidden = v !== 'home';
-  $('viewModels').hidden = v !== 'models';
   $('viewConfig').hidden = v !== 'config';
-  $('viewBespoke').hidden = v !== 'bespoke';
-}
-
-function showCategory(cat) {
-  showView('models');
-  markNav(cat.id);
-  $('mastName').textContent = tr(cat.name);
-  $('bandGreek').hidden = !cat.greek;
-  if (cat.greek) $('greekText').textContent = cat.greek;
-  if (cardsFor !== cat.id) buildCards(cat);
-  $('viewModels').scrollTop = 0;
+  $('viewModels').hidden = v !== 'models';
 }
 
 async function route() {
   const name = location.hash.slice(1).toLowerCase();
-  $('viewHome').classList.toggle('classic', name === 'backup1');   // #backup1 shows the earlier homepage
-  if (name === 'bespoke') { showView('bespoke'); markNav(null); $('viewBespoke').scrollTop = 0; return; }
-  if (!name || name === 'home' || name === 'contact' || name === 'backup1') {
-    showView('home');
-    markNav(null);
-    initPiece();
-    if (name === 'contact') $('contact').scrollIntoView(); else $('viewHome').scrollTop = 0;
+  const target = name && name !== 'models' ? parseHash() : null;
+  if (!target) {
+    showView('models');
+    if (!cardsBuilt) buildCards();
+    $('viewModels').scrollTop = 0;
     return;
   }
-  const cat = catById(name === 'models' ? 'handles' : name);
-  if (cat) { showCategory(cat); return; }
-  const target = parseHash();
-  if (!target) { showView('home'); $('viewHome').scrollTop = 0; return; }
   showView('config');
   if (current && target.id === current.product.id) {
     current.product.options.forEach((o) => {
@@ -1280,59 +821,9 @@ async function route() {
   }
 }
 
-applyStaticText();
-buildNav();
-
-/* ---------- 3D carousel (cover flow): photos drift past by themselves; grab them to move them by hand ---------- */
-{
-  const car = $('carousel'), ring = $('ring'), slides = [...ring.children], n = slides.length;
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const AUTO = calm ? 0 : 0.32;                          // photos per second
-  let pos = 0, vel = AUTO, goal = null, drag = false, lastX = 0, lastT = 0, seen = false, gap = 0;
-  function layout() { const w = slides[0].offsetWidth; if (w) gap = w * 0.74; }
-  function draw() {
-    slides.forEach((el, i) => {
-      let d = ((i - pos) % n + n) % n; if (d > n / 2) d -= n;       // distance from the centre, in photos
-      const ad = Math.abs(d), side = Math.max(-1, Math.min(1, d));
-      const x = d * gap, z = -Math.min(ad, 3) * 110, ry = -side * 52, sc = 1 - Math.min(ad, 3) * 0.07;
-      el.style.transform = `translate3d(${x.toFixed(1)}px, 0, ${z.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
-      el.style.opacity = Math.max(0, Math.min(1, (3.3 - ad) / 1.1)).toFixed(3);
-      el.style.zIndex = String(100 - Math.round(ad * 10));
-    });
-  }
-  function tick(now) {
-    const dt = Math.min(0.05, (now - lastT) / 1000 || 0); lastT = now;
-    if (seen) {
-      layout();   // measured while visible, so the spacing is never zero (cards would pile up)
-      if (goal !== null) { pos += (goal - pos) * (1 - Math.exp(-dt * 5)); if (Math.abs(goal - pos) < 0.003) { pos = goal; goal = null; vel = 0; } }
-      else if (!drag) { pos += vel * dt; vel += (AUTO - vel) * (1 - Math.exp(-dt * 1.6)); }   // after a flick, it settles back to the gentle drift
-      draw();
-    }
-    requestAnimationFrame(tick);
-  }
-  new IntersectionObserver((e) => { seen = e[0].isIntersecting; }, { root: $('viewHome') }).observe(car);
-  car.addEventListener('pointerdown', (e) => { if (e.target.closest('.cnav')) return; drag = true; goal = null; lastX = e.clientX; vel = 0; car.classList.add('dragging'); car.setPointerCapture(e.pointerId); });
-  car.addEventListener('pointermove', (e) => {
-    if (!drag) return;
-    const dx = e.clientX - lastX; lastX = e.clientX;
-    if (gap) { pos -= dx / gap; vel = -dx / gap * 60; }               // follows the hand; the last movement becomes the flick
-  });
-  const release = () => { drag = false; car.classList.remove('dragging'); };
-  car.addEventListener('pointerup', release); car.addEventListener('pointercancel', release);
-  const go = (d) => { vel = 0; goal = Math.round(pos) + d; };
-  $('cPrev').addEventListener('click', () => go(-1));
-  $('cNext').addEventListener('click', () => go(1));
-  addEventListener('resize', layout);
-  layout(); draw(); requestAnimationFrame(tick);
-}
-/* page transition: the collections rise into view, one after another, once the handle has finished its turn */
-{
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }),
-    { root: $('viewHome'), threshold: 0.18 });
-  document.querySelectorAll('.rv').forEach((el) => io.observe(el));
-}
 addEventListener('hashchange', route);
 await route();
 </script>
 
-</body></html>
+</body>
+</html>
